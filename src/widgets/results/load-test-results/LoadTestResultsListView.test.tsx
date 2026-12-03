@@ -1,15 +1,18 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
-import LoadTestResultsListView from './LoadTestResultsListView';
-import { setService } from '@/entities/service/model/Slice';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
 import { setScenario } from '@/entities/scenario/model/Slice';
 import { ScenarioTag } from '@/entities/scenario/types/Scenarios';
-import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
-import { SettingsManager } from '@/shared/config/Config';
+import { setService } from '@/entities/service/model/Slice';
+import { SettingsManager } from '@/shared/config';
+import { stubFetch } from '@/test/fixtures/http';
 import { renderWithStore } from '@/test/fixtures/render';
+
+import LoadTestResultsListView from './LoadTestResultsListView';
 
 const service = { id: 7, name: 'Checkout', url: '', numberOfScenarios: 1, numberOfLoadTestResults: 21 };
 const scenario = { id: 3, name: 'Peak traffic', tags: [ScenarioTag.Latest], version: '1' };
@@ -45,7 +48,7 @@ const SetCurrentContext = () => {
 };
 
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: 'YYYY-MM-DD',
@@ -58,21 +61,19 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 it('fetches results for the selected scenario and requests the next page', async () => {
-  const fetchMock = vi.fn().mockImplementation(async (url: string) => ({
-    ok: true,
-    status: 200,
-    json: async () => ({
+  const fetchMock = vi.fn().mockImplementation(async (url: string) =>
+    Response.json({
       items: [makeResult(new URL(url).searchParams.get('offset') === '20' ? 32 : 31)],
       total: 21,
       limit: 20,
       offset: Number(new URL(url).searchParams.get('offset'))
     })
-  }));
-  vi.stubGlobal('fetch', fetchMock);
+  );
+  stubFetch(fetchMock);
   renderWithStore(
     <MemoryRouter initialEntries={['/services/7/results']}>
       <>

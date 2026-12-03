@@ -1,16 +1,17 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { ReactElement } from 'react';
-import { renderWithStore } from '@/test/fixtures/render';
-import { SettingsManager } from '@/shared/config/Config';
-import { mockDemoApi } from '@/test/fixtures/api';
-import { DeleteServiceModal } from '@/features/service/ui/modals/DeleteServiceModal';
-import { DeleteScenarioModal } from '@/features/scenario/ui/modals/DeleteScenarioModal';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
 import { DeleteIntegrationModal } from '@/features/integration/ui/modals/DeleteIntegrationModal';
 import { DeleteLoadTestResultModal } from '@/features/result/ui/modals/LoadTestsResults/DeleteLoadTestResultModal';
+import { DeleteScenarioModal } from '@/features/scenario/ui/modals/DeleteScenarioModal';
+import { DeleteServiceModal } from '@/features/service/ui/modals/DeleteServiceModal';
+import { SettingsManager } from '@/shared/config';
+import { mockDemoApi } from '@/test/fixtures/api';
+import { renderWithStore } from '@/test/fixtures/render';
 
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: '',
@@ -23,7 +24,7 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 type Case = [string, string, (setModal: (open: boolean) => void) => ReactElement];

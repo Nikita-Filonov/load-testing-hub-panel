@@ -7,7 +7,7 @@
   "jsxSingleQuote": false,
   "trailingComma": "none",
   "bracketSpacing": true,
-  "jsxBracketSameLine": true,
+  "bracketSameLine": false,
   "arrowParens": "always",
   "endOfLine": "auto"
 }

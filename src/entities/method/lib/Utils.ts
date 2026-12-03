@@ -1,10 +1,10 @@
-import { SettingsManager } from '@/shared/config/Config';
-import { AppRoutes } from '@/shared/lib/navigation/Routing';
-import { getQueryString } from '@/shared/api/http/Utils';
-import { formatRouteTemplate } from '@/shared/lib/navigation/Utils';
-import type { MethodsFilters } from '@/entities/method/types/Methods';
 import { getDefaultAnalyticsEndDatetime, getDefaultAnalyticsStartDatetime } from '@/entities/analytics/lib/Utils';
+import type { MethodsFilters } from '@/entities/method/types/Methods';
 import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { getQueryString } from '@/shared/api/http';
+import { SettingsManager } from '@/shared/config';
+import { AppRoutes } from '@/shared/lib/navigation/Routing';
+import { formatRouteTemplate } from '@/shared/lib/navigation/Utils';
 
 type GetMethodLabelParams = {
   method: string;

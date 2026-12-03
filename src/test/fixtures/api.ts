@@ -1,5 +1,7 @@
 import { vi } from 'vitest';
+
 import responses from './apiResponses.json';
+import { stubFetch } from './http';
 
 const apiResponses = responses as Record<string, unknown>;
 
@@ -34,7 +36,7 @@ export const mockDemoApi = (overrides: Record<string, unknown> = {}, errors: Rec
     const methodKey = `${options?.method ?? 'GET'} ${path}`;
     if (methodKey in errors) {
       const error = errors[methodKey];
-      return { ok: false, status: error.status, json: async () => structuredClone(error.body) };
+      return Response.json(error.body, { status: error.status });
     }
     if (!(methodKey in overrides) && !(key in apiResponses)) throw new Error(`Missing demo API response: ${methodKey}`);
     const body = methodKey in overrides ? overrides[methodKey] : data[key];
@@ -59,12 +61,8 @@ export const mockDemoApi = (overrides: Record<string, unknown> = {}, errors: Rec
       }
       if (method === 'PATCH' && collection.endsWith('-settings')) data[path] = body;
     }
-    return {
-      ok: true,
-      status: 200,
-      json: async () => structuredClone(body)
-    };
+    return Response.json(body);
   });
-  vi.stubGlobal('fetch', fetchMock);
+  stubFetch(fetchMock);
   return fetchMock;
 };

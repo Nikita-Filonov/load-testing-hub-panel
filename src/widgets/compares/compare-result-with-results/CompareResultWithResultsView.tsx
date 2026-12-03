@@ -1,14 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { compareResultWithResultsApi } from '@/entities/comparison/api/compare-result-with-results-api';
-import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { FC, useState } from 'react';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
-import { CompareResultWithResultsSingleView } from './CompareResultWithResultsSingleView';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import CompareResultWithResultsAverageSummaryView from './CompareResultWithResultsAverageSummaryView';
-import { ShortLoadTestResult } from '@/entities/result/types/LoadTestResults';
+
+import { useCompareResultWithResultsQuery } from '@/entities/comparison';
 import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
+import { ShortLoadTestResult } from '@/entities/result/types/LoadTestResults';
+import { BoxView } from '@/shared/ui/views/BoxView';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
+
+import CompareResultWithResultsAverageSummaryView from './CompareResultWithResultsAverageSummaryView';
+import { CompareResultWithResultsSingleView } from './CompareResultWithResultsSingleView';
 
 type CompareResultWithResultsViewProps = {
   loadTestResultId: number;
@@ -21,10 +22,10 @@ const CompareResultWithResultsView: FC<CompareResultWithResultsViewProps> = (pro
   const [result, setResult] = useState<ShortLoadTestResult>(INITIAL_LOAD_TEST_RESULTS.loadTestResultDetails);
   const [scenarioDetailsModal, setScenarioDetailsModal] = useState(false);
 
-  const compareResultWithResultsQuery = useQuery({
-    ...compareResultWithResultsApi.getCompareResultWithResults({ loadTestResultId, compareWithLoadTestResults }),
-    enabled: Boolean(compareWithLoadTestResults.length > 0)
-  });
+  const compareResultWithResultsQuery = useCompareResultWithResultsQuery(
+    { loadTestResultId, compareWithLoadTestResults },
+    { enabled: Boolean(compareWithLoadTestResults.length > 0) }
+  );
 
   const onScenarioDetails = (result: ShortLoadTestResult) => {
     setResult(result);

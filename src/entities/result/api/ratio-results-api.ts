@@ -1,8 +1,10 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import { GetRatioResultResponse } from '@/entities/result/types/RatioResults';
+import type { GetRatioResultResponse } from '@/entities/result/types/RatioResults';
+import { httpClient } from '@/shared/api/http';
 
-export const ratioResultsApi = {
-  getRatioResults(loadTestResultId: number) {
-    return resourceQuery<GetRatioResultResponse>({ url: `/ratio-results/${loadTestResultId}` });
-  }
-};
+import { getRatioResultResponseSchema } from './ratio-results-schema';
+
+export const getRatioResults = (loadTestResultId: number, signal?: AbortSignal): Promise<GetRatioResultResponse> =>
+  httpClient()
+    .get(`ratio-results/${loadTestResultId}`, { signal })
+    .json<unknown>()
+    .then(getRatioResultResponseSchema.parse);

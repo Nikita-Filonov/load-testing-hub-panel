@@ -1,5 +1,6 @@
-import { useDeleteIntegration } from '@/entities/integration/api/integrations-mutations';
 import { FC } from 'react';
+
+import { useDeleteIntegration } from '@/entities/integration';
 import { DeleteModal } from '@/shared/ui/modals/DeleteModal';
 
 type DeleteIntegrationModalProps = {

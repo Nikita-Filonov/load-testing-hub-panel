@@ -1,23 +1,23 @@
-import { useQuery } from '@tanstack/react-query';
-import { methodResultsHistoryApi } from '@/entities/result/api/method-results-history-api';
-import { INITIAL_METHOD_RESULTS_HISTORY } from '@/entities/result/model/MethodResultsHistory/InitialState';
 import { FC, Fragment } from 'react';
-import { PercentilesLineChartView } from '@/features/metric/ui/charts/PercentilesLineChartView';
+
+import { ChartType } from '@/entities/preferences/types/ChartSettings';
+import { useMethodResultsHistoryQuery } from '@/entities/result';
+import { INITIAL_METHOD_RESULTS_HISTORY } from '@/entities/result/model/MethodResultsHistory/InitialState';
 import { NumberOfRequestsLineChartView } from '@/features/metric/ui/charts/NumberOfRequestsLineChartView';
 import { NumberOfUsersLineChartView } from '@/features/metric/ui/charts/NumberOfUsersLineChartView';
-import { ResponseTimesLineChartView } from '@/features/metric/ui/charts/ResponseTimesLineChartView';
+import { PercentilesLineChartView } from '@/features/metric/ui/charts/PercentilesLineChartView';
 import { RequestsPerSecondLineChartView } from '@/features/metric/ui/charts/RequestsPerSecondLineChartView';
-import { ChartType } from '@/entities/preferences/types/ChartSettings';
+import { ResponseTimesLineChartView } from '@/features/metric/ui/charts/ResponseTimesLineChartView';
 
 type Props = {
   methodResultId: number;
 };
 
 const MethodResultsHistoryChartsView: FC<Props> = ({ methodResultId }) => {
-  const methodResultsHistoryQuery = useQuery({
-    ...methodResultsHistoryApi.getMethodResultsHistory({ methodResultId }),
-    enabled: Boolean(methodResultId)
-  });
+  const methodResultsHistoryQuery = useMethodResultsHistoryQuery(
+    { methodResultId },
+    { enabled: Boolean(methodResultId) }
+  );
   const history = methodResultsHistoryQuery.data?.results ?? INITIAL_METHOD_RESULTS_HISTORY.methodResultsHistory;
 
   return (

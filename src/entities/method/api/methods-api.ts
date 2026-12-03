@@ -1,5 +1,15 @@
-import { resourceQuery } from '@/shared/api/http/resource';
 import {
+  getNumberOfRequestsAnalyticsResponseSchema,
+  getPercentilesAnalyticsResponseSchema,
+  getRequestsPerSecondAnalyticsResponseSchema,
+  getResponseTimesAnalyticsResponseSchema
+} from '@/entities/analytics/api/analytics-schema';
+import type { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/NumberOfRequestsAnalytics';
+import type { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/PercentilesAnalytics';
+import type { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/RequestsPerSecondAnalytics';
+import type { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/ResponseTimesAnalytics';
+import type { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/Analytics';
+import type {
   GetMethodDetailsQuery,
   GetMethodDetailsResponse,
   GetMethodsQuery,
@@ -7,41 +17,67 @@ import {
   GetShortMethodsQuery,
   GetShortMethodsResponse
 } from '@/entities/method/types/Methods';
-import { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/Analytics';
-import { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/PercentilesAnalytics';
-import { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/ResponseTimesAnalytics';
-import { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/NumberOfRequestsAnalytics';
-import { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/RequestsPerSecondAnalytics';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const methodsApi = {
-  getMethods(query: GetMethodsQuery) {
-    return resourceQuery<GetMethodsResponse>({ url: '/methods', query });
-  },
-  getShortMethods(query: GetShortMethodsQuery) {
-    return resourceQuery<GetShortMethodsResponse>({ url: '/methods/short', query });
-  },
-  getMethodDetails(query: GetMethodDetailsQuery) {
-    return resourceQuery<GetMethodDetailsResponse>({ url: '/methods/details', query });
-  },
-  getMethodDetailsPercentilesAnalytics(query: GetMethodDetailsAnalyticsQuery) {
-    return resourceQuery<GetPercentilesAnalyticsResponse>({ url: '/methods/details-percentiles-analytics', query });
-  },
-  getMethodDetailsResponseTimesAnalytics(query: GetMethodDetailsAnalyticsQuery) {
-    return resourceQuery<GetResponseTimesAnalyticsResponse>({
-      url: '/methods/details-response-times-analytics',
-      query
-    });
-  },
-  getMethodDetailsNumberOfRequestsAnalytics(query: GetMethodDetailsAnalyticsQuery) {
-    return resourceQuery<GetNumberOfRequestsAnalyticsResponse>({
-      url: '/methods/details-number-of-requests-analytics',
-      query
-    });
-  },
-  getMethodDetailsRequestsPerSecondAnalytics(query: GetMethodDetailsAnalyticsQuery) {
-    return resourceQuery<GetRequestsPerSecondAnalyticsResponse>({
-      url: '/methods/details-requests-per-second-analytics',
-      query
-    });
-  }
-};
+import {
+  getMethodDetailsResponseSchema,
+  getMethodsResponseSchema,
+  getShortMethodsResponseSchema
+} from './methods-schema';
+
+export const getMethods = (query: GetMethodsQuery, signal?: AbortSignal): Promise<GetMethodsResponse> =>
+  httpClient()
+    .get('methods', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getMethodsResponseSchema.parse);
+
+export const getShortMethods = (query: GetShortMethodsQuery, signal?: AbortSignal): Promise<GetShortMethodsResponse> =>
+  httpClient()
+    .get('methods/short', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getShortMethodsResponseSchema.parse);
+
+export const getMethodDetails = (
+  query: GetMethodDetailsQuery,
+  signal?: AbortSignal
+): Promise<GetMethodDetailsResponse> =>
+  httpClient()
+    .get('methods/details', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getMethodDetailsResponseSchema.parse);
+
+export const getMethodDetailsPercentilesAnalytics = (
+  query: GetMethodDetailsAnalyticsQuery,
+  signal?: AbortSignal
+): Promise<GetPercentilesAnalyticsResponse> =>
+  httpClient()
+    .get('methods/details-percentiles-analytics', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getPercentilesAnalyticsResponseSchema.parse);
+
+export const getMethodDetailsResponseTimesAnalytics = (
+  query: GetMethodDetailsAnalyticsQuery,
+  signal?: AbortSignal
+): Promise<GetResponseTimesAnalyticsResponse> =>
+  httpClient()
+    .get('methods/details-response-times-analytics', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getResponseTimesAnalyticsResponseSchema.parse);
+
+export const getMethodDetailsNumberOfRequestsAnalytics = (
+  query: GetMethodDetailsAnalyticsQuery,
+  signal?: AbortSignal
+): Promise<GetNumberOfRequestsAnalyticsResponse> =>
+  httpClient()
+    .get('methods/details-number-of-requests-analytics', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getNumberOfRequestsAnalyticsResponseSchema.parse);
+
+export const getMethodDetailsRequestsPerSecondAnalytics = (
+  query: GetMethodDetailsAnalyticsQuery,
+  signal?: AbortSignal
+): Promise<GetRequestsPerSecondAnalyticsResponse> =>
+  httpClient()
+    .get('methods/details-requests-per-second-analytics', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getRequestsPerSecondAnalyticsResponseSchema.parse);

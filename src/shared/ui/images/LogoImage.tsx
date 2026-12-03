@@ -1,5 +1,7 @@
-import { SettingsManager } from '@/shared/config/Config';
 import { FC } from 'react';
+
+import { SettingsManager } from '@/shared/config';
+
 import { BaseImage } from './BaseImage';
 
 type LogoImageProps = {

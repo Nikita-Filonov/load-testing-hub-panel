@@ -1,6 +1,7 @@
 import { Box, SxProps, Theme, Typography } from '@mui/material';
 import { FC, ReactNode } from 'react';
-import { SettingsManager } from '@/shared/config/Config';
+
+import { SettingsManager } from '@/shared/config';
 import { BaseImage } from '@/shared/ui/images/BaseImage';
 
 type EmptyViewProps = {

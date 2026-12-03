@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { ratioResultsApi } from '@/entities/result/api/ratio-results-api';
-import { INITIAL_RATIO_RESULTS } from '@/entities/result/model/RatioResults/InitialState';
-import { WidgetView } from '@/shared/ui/views/WidgetView';
-import { RatioResultsTreeView } from '@/entities/result/ui/tree-view/RatioResults/RatioResultsTreeView';
 import { FC } from 'react';
+
+import { useRatioResultsQuery } from '@/entities/result';
+import { INITIAL_RATIO_RESULTS } from '@/entities/result/model/RatioResults/InitialState';
+import { RatioResultsTreeView } from '@/entities/result/ui/tree-view/RatioResults/RatioResultsTreeView';
 import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { WidgetView } from '@/shared/ui/views/WidgetView';
 
 type RatioResultsViewProps = {
   loadTestResultId: number;
@@ -13,10 +13,7 @@ type RatioResultsViewProps = {
 const RatioResultsView: FC<RatioResultsViewProps> = (props) => {
   const { loadTestResultId } = props;
 
-  const ratioResultsQuery = useQuery({
-    ...ratioResultsApi.getRatioResults(loadTestResultId),
-    enabled: Boolean(loadTestResultId)
-  });
+  const ratioResultsQuery = useRatioResultsQuery(loadTestResultId, { enabled: Boolean(loadTestResultId) });
   const ratioResultsTotal = ratioResultsQuery.data?.ratioTotal ?? INITIAL_RATIO_RESULTS.ratioResultsTotal;
   const ratioResultsPerClass = ratioResultsQuery.data?.ratioPerClass ?? INITIAL_RATIO_RESULTS.ratioResultsPerClass;
 

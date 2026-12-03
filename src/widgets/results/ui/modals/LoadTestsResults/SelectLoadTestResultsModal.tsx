@@ -1,19 +1,19 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { loadTestResultsApi } from '@/entities/result/api/load-test-results-api';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
-import { FC, useState } from 'react';
-import { BasePagination } from '@/shared/ui/pagination/BasePagination';
-import { ListView } from '@/shared/ui/views/ListView';
-import { LoadTestResult, LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
-import { LoadTestResultListItem } from '@/features/result/ui/list-items/LoadTestResultListItem';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
 import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
+import { FC, useState } from 'react';
+
 import { countNotNullValues } from '@/entities/preferences/lib/Utils';
-import { LoadTestResultsFiltersModal } from '@/features/result/ui/modals/LoadTestsResults/LoadTestResultsFiltersModal';
+import { useLoadTestResultsQuery } from '@/entities/result';
 import { getDefaultLoadTestResultsFilters } from '@/entities/result/lib/Utils';
 import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
+import { LoadTestResult, LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { LoadTestResultListItem } from '@/features/result/ui/list-items/LoadTestResultListItem';
+import { LoadTestResultsFiltersModal } from '@/features/result/ui/modals/LoadTestsResults/LoadTestResultsFiltersModal';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
+import { BasePagination } from '@/shared/ui/pagination/BasePagination';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { ListView } from '@/shared/ui/views/ListView';
 import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
 
 type SelectLoadTestResultsModalProps = {
@@ -41,16 +41,16 @@ const SelectLoadTestResultsModal: FC<SelectLoadTestResultsModalProps> = ({
   const [scenarioDetailsModal, setScenarioDetailsModal] = useState(false);
   const [loadTestResultsFiltersModal, setLoadTestResultsFiltersModal] = useState(false);
 
-  const loadTestResultsQuery = useQuery({
-    ...loadTestResultsApi.getLoadTestResults({
+  const loadTestResultsQuery = useLoadTestResultsQuery(
+    {
       limit,
       offset,
       serviceId: service.id,
       scenarioId: scenario.id,
       ...filters
-    }),
-    enabled: Boolean(modal)
-  });
+    },
+    { enabled: Boolean(modal) }
+  );
   const loadTestResults = loadTestResultsQuery.data?.items ?? INITIAL_LOAD_TEST_RESULTS.loadTestResults;
   const loadTestResultsTotal = loadTestResultsQuery.data?.total ?? INITIAL_LOAD_TEST_RESULTS.loadTestResultsTotal;
 

@@ -1,13 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import ServicesListView from './ServicesListView';
-import { SettingsManager } from '@/shared/config/Config';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { SettingsManager } from '@/shared/config';
 import { mockSuccessfulFetch, readFetchCall } from '@/test/fixtures/http';
 import { renderWithStore } from '@/test/fixtures/render';
 
+import ServicesListView from './ServicesListView';
+
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: '',
@@ -20,7 +22,7 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 const renderList = () =>

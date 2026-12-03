@@ -1,29 +1,40 @@
-import { resourceQuery, writeResource } from '@/shared/api/http/resource';
-import {
+import type {
   CreateServiceRequest,
   GetServiceDetailsResponse,
   GetServiceResponse,
   GetServicesResponse,
   UpdateServiceRequest
 } from '@/entities/service/types/Services';
+import { httpClient } from '@/shared/api/http';
 
-export const servicesApi = {
-  getService(serviceId: number) {
-    return resourceQuery<GetServiceResponse>({ url: `/services/${serviceId}` });
-  },
-  getServices() {
-    return resourceQuery<GetServicesResponse>({ url: '/services' });
-  },
-  createService(request: CreateServiceRequest) {
-    return writeResource<GetServiceDetailsResponse>('POST', { url: '/services', body: request });
-  },
-  updateService(serviceId: number, request: UpdateServiceRequest) {
-    return writeResource<GetServiceDetailsResponse>('PATCH', { url: `/services/${serviceId}`, body: request });
-  },
-  deleteService(serviceId: number) {
-    return writeResource<unknown>('DELETE', { url: `/services/${serviceId}` });
-  },
-  getServiceDetails(serviceId: number) {
-    return resourceQuery<GetServiceDetailsResponse>({ url: `/services/details/${serviceId}` });
-  }
-};
+import {
+  getServiceDetailsResponseSchema,
+  getServiceResponseSchema,
+  getServicesResponseSchema
+} from './services-schema';
+
+export const getService = (serviceId: number, signal?: AbortSignal): Promise<GetServiceResponse> =>
+  httpClient().get(`services/${serviceId}`, { signal }).json<unknown>().then(getServiceResponseSchema.parse);
+
+export const getServices = (signal?: AbortSignal): Promise<GetServicesResponse> =>
+  httpClient().get('services', { signal }).json<unknown>().then(getServicesResponseSchema.parse);
+
+export const createService = (request: CreateServiceRequest): Promise<GetServiceDetailsResponse> =>
+  httpClient().post('services', { json: request }).json<unknown>().then(getServiceDetailsResponseSchema.parse);
+
+export const updateService = (serviceId: number, request: UpdateServiceRequest): Promise<GetServiceDetailsResponse> =>
+  httpClient()
+    .patch(`services/${serviceId}`, { json: request })
+    .json<unknown>()
+    .then(getServiceDetailsResponseSchema.parse);
+
+export const deleteService = (serviceId: number) =>
+  httpClient()
+    .delete(`services/${serviceId}`)
+    .then(() => undefined);
+
+export const getServiceDetails = (serviceId: number, signal?: AbortSignal): Promise<GetServiceDetailsResponse> =>
+  httpClient()
+    .get(`services/details/${serviceId}`, { signal })
+    .json<unknown>()
+    .then(getServiceDetailsResponseSchema.parse);

@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { invalidateResources } from '@/shared/api/http/resource';
-import { loadTestResultsApi } from './load-test-results-api';
+
+import { deleteLoadTestResult, updateLoadTestResult } from '@/entities/result/api/load-test-results-api';
 import { UpdateLoadTestResultQuery, UpdateLoadTestResultRequest } from '@/entities/result/types/LoadTestResults';
+import { invalidateResources } from '@/shared/api/query';
 
 export function useUpdateLoadTestResult() {
   const client = useQueryClient();
@@ -14,7 +15,7 @@ export function useUpdateLoadTestResult() {
       loadTestResultId: number;
       query: UpdateLoadTestResultQuery;
       request: UpdateLoadTestResultRequest;
-    }) => loadTestResultsApi.updateLoadTestResult(loadTestResultId, query, request),
+    }) => updateLoadTestResult(loadTestResultId, query, request),
     onSuccess: () => invalidateResources(client, 'load-test-results')
   });
 }
@@ -22,7 +23,7 @@ export function useUpdateLoadTestResult() {
 export function useDeleteLoadTestResult() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (loadTestResultId: number) => loadTestResultsApi.deleteLoadTestResult(loadTestResultId),
+    mutationFn: (loadTestResultId: number) => deleteLoadTestResult(loadTestResultId),
     onSuccess: () =>
       invalidateResources(
         client,

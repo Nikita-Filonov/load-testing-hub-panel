@@ -1,14 +1,22 @@
-import { resourceQuery, writeResource } from '@/shared/api/http/resource';
-import { GetScenarioSettingsResponse, UpdateScenarioSettingsRequest } from '@/entities/scenario/types/ScenarioSettings';
+import type {
+  GetScenarioSettingsResponse,
+  UpdateScenarioSettingsRequest
+} from '@/entities/scenario/types/ScenarioSettings';
+import { httpClient } from '@/shared/api/http';
 
-export const scenarioSettingsApi = {
-  getScenarioSettings(scenarioId: number) {
-    return resourceQuery<GetScenarioSettingsResponse>({ url: `/scenario-settings/${scenarioId}` });
-  },
-  updateScenarioSettings(scenarioId: number, request: UpdateScenarioSettingsRequest) {
-    return writeResource<GetScenarioSettingsResponse>('PATCH', {
-      url: `/scenario-settings/${scenarioId}`,
-      body: request
-    });
-  }
-};
+import { getScenarioSettingsResponseSchema } from './scenario-settings-schema';
+
+export const getScenarioSettings = (scenarioId: number, signal?: AbortSignal): Promise<GetScenarioSettingsResponse> =>
+  httpClient()
+    .get(`scenario-settings/${scenarioId}`, { signal })
+    .json<unknown>()
+    .then(getScenarioSettingsResponseSchema.parse);
+
+export const updateScenarioSettings = (
+  scenarioId: number,
+  request: UpdateScenarioSettingsRequest
+): Promise<GetScenarioSettingsResponse> =>
+  httpClient()
+    .patch(`scenario-settings/${scenarioId}`, { json: request })
+    .json<unknown>()
+    .then(getScenarioSettingsResponseSchema.parse);

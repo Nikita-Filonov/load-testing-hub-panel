@@ -1,12 +1,12 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useQuery } from '@tanstack/react-query';
-import { methodsApi } from '@/entities/method/api/methods-api';
-import { INITIAL_METHODS } from '@/entities/method/model/InitialState';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
-import { UpdateScenarioMethodSettingsForm } from '@/features/scenario/ui/forms/UpdateScenarioMethodSettingsForm';
 import { FC, useEffect, useState } from 'react';
-import { ScenarioMethodSettings } from '@/entities/scenario/types/ScenarioSettings';
+
+import { useShortMethodsQuery } from '@/entities/method';
+import { INITIAL_METHODS } from '@/entities/method/model/InitialState';
 import { getDefaultScenarioMethodSettings } from '@/entities/scenario/lib/Utils';
+import { ScenarioMethodSettings } from '@/entities/scenario/types/ScenarioSettings';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { UpdateScenarioMethodSettingsForm } from '@/features/scenario/ui/forms/UpdateScenarioMethodSettingsForm';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type UpdateScenarioMethodSettingsModalProps = {
   modal: boolean;
@@ -33,10 +33,10 @@ const UpdateScenarioMethodSettingsModal: FC<UpdateScenarioMethodSettingsModalPro
     }
   }, [modal, settings]);
 
-  const shortMethodsQuery = useQuery({
-    ...methodsApi.getShortMethods({ serviceId: service.id, scenarioId }),
-    enabled: Boolean(scenarioId && modal)
-  });
+  const shortMethodsQuery = useShortMethodsQuery(
+    { serviceId: service.id, scenarioId },
+    { enabled: Boolean(scenarioId && modal) }
+  );
   const methods = shortMethodsQuery.data?.methods ?? INITIAL_METHODS.shortMethods;
 
   const onClose = () => setModal(false);

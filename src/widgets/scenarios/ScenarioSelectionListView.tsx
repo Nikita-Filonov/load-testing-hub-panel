@@ -1,17 +1,17 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { scenariosApi } from '@/entities/scenario/api/scenarios-api';
 import List from '@mui/material/List';
-import { useDispatch } from 'react-redux';
 import { FC, useMemo, useState } from 'react';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import { Scenario } from '@/entities/scenario/types/Scenarios';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
-import { ScenarioSelectionListItem } from '@/entities/scenario/ui/list-items/ScenarioSelectionListItem';
+import { useDispatch } from 'react-redux';
+
+import { useScenariosQuery } from '@/entities/scenario';
 import { INITIAL_SCENARIOS } from '@/entities/scenario/model/InitialState';
 import { setScenario } from '@/entities/scenario/model/Slice';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { Scenario } from '@/entities/scenario/types/Scenarios';
+import { ScenarioSelectionListItem } from '@/entities/scenario/ui/list-items/ScenarioSelectionListItem';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
 import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { BoxView } from '@/shared/ui/views/BoxView';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
 
 type Props = {
   onSelectScenarioCallback?: () => void;
@@ -25,10 +25,7 @@ const ScenarioSelectionListView: FC<Props> = ({ onSelectScenarioCallback }) => {
 
   const [search, setSearch] = useState('');
 
-  const scenariosQuery = useQuery({
-    ...scenariosApi.getScenarios({ serviceId: service.id }),
-    enabled: Boolean(service.id)
-  });
+  const scenariosQuery = useScenariosQuery({ serviceId: service.id }, { enabled: Boolean(service.id) });
   const scenarios = scenariosQuery.data?.scenarios ?? INITIAL_SCENARIOS.scenarios;
 
   const filteredScenarios = useMemo(

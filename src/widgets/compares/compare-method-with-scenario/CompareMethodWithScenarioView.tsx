@@ -1,14 +1,14 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { compareMethodWithScenarioApi } from '@/entities/comparison/api/compare-method-with-scenario-api';
-import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { FC } from 'react';
+
 import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
-import { MethodResultCompareView } from '@/widgets/compares/MethodResultCompareView';
+import { useCompareMethodWithScenarioQuery } from '@/entities/comparison';
 import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
 import { getMethodLabel } from '@/entities/method/lib/Utils';
 import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
+import { MethodResultCompareView } from '@/widgets/compares/MethodResultCompareView';
 
 type CompareMethodWithScenarioViewProps = {
   method: string;
@@ -20,16 +20,16 @@ const CompareMethodWithScenarioView: FC<CompareMethodWithScenarioViewProps> = ({
   const service = useSelectedService();
   const scenario = useSelectedScenario();
 
-  const compareMethodWithScenarioQuery = useQuery({
-    ...compareMethodWithScenarioApi.getCompareMethodWithScenario({
+  const compareMethodWithScenarioQuery = useCompareMethodWithScenarioQuery(
+    {
       ...filters,
       method,
       protocol,
       serviceId: service.id,
       scenarioId: scenario.id
-    }),
-    enabled: Boolean(scenario.id)
-  });
+    },
+    { enabled: Boolean(scenario.id) }
+  );
 
   if (!scenario.id) return null;
 

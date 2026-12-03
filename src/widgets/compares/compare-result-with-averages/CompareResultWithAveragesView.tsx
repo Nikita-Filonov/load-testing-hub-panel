@@ -1,13 +1,13 @@
+import { FC } from 'react';
+
+import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
+import { useCompareResultWithAveragesQuery } from '@/entities/comparison';
+import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
 import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { compareResultWithAveragesApi } from '@/entities/comparison/api/compare-result-with-averages-api';
+import { BoxView } from '@/shared/ui/views/BoxView';
 import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { LoadTestResultCompareView } from '@/widgets/compares/LoadTestResultCompareView';
 import { MethodResultsCompareView } from '@/widgets/compares/MethodResultsCompareView';
-import { FC } from 'react';
-import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
 
 type CompareResultWithAveragesViewProps = {
   filters: AnalyticsFilters;
@@ -17,14 +17,14 @@ type CompareResultWithAveragesViewProps = {
 const CompareResultWithAveragesView: FC<CompareResultWithAveragesViewProps> = ({ filters, loadTestResultId }) => {
   const scenario = useSelectedScenario();
 
-  const compareResultWithAveragesQuery = useQuery({
-    ...compareResultWithAveragesApi.getCompareResultWithAverages({
+  const compareResultWithAveragesQuery = useCompareResultWithAveragesQuery(
+    {
       ...filters,
       scenarioId: scenario.id,
       loadTestResultId
-    }),
-    enabled: Boolean(loadTestResultId)
-  });
+    },
+    { enabled: Boolean(loadTestResultId) }
+  );
 
   return (
     <QueryContent query={compareResultWithAveragesQuery} label="comparison">

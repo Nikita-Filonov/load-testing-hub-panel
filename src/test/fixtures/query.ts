@@ -1,5 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { SettingsManager } from '@/shared/config/Config';
+
+import { SettingsManager } from '@/shared/config';
+
 import type responses from './apiResponses.json';
 
 export function cachedResponse<K extends keyof typeof responses>(client: QueryClient, path: K) {

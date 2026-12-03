@@ -1,10 +1,11 @@
+import Box from '@mui/material/Box';
+import dayjs from 'dayjs';
+
+import { getDurationFromDatetimeData } from '@/entities/metric/lib/charts/Utils';
+import { SettingsManager } from '@/shared/config';
+import { Datetime } from '@/shared/types/Datetime';
 import { BaseRangeSlider } from '@/shared/ui/sliders/BaseRangeSlider';
 import { RangeSliderMinMaxView } from '@/shared/ui/sliders/RangeSliderMinMaxView';
-import dayjs from 'dayjs';
-import { SettingsManager } from '@/shared/config/Config';
-import { Datetime } from '@/shared/types/Datetime';
-import { getDurationFromDatetimeData } from '@/entities/metric/lib/charts/Utils';
-import Box from '@mui/material/Box';
 
 type Props<Data extends Datetime> = {
   data: Data[];

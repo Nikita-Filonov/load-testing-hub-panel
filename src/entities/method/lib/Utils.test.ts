@@ -1,12 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
 import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { SettingsManager } from '@/shared/config';
+
 import { buildMethodURL, getDefaultMethodsFilters, getMethodLabel } from './Utils';
-import { SettingsManager } from '@/shared/config/Config';
 
 describe('method navigation and filters', () => {
   afterEach(() => {
     vi.useRealTimers();
-    SettingsManager.setup(null);
+    SettingsManager.configure(null);
   });
 
   it.each([
@@ -27,7 +29,7 @@ describe('method navigation and filters', () => {
   it('initializes the analytics date window around today', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-09-28T12:00:00'));
-    SettingsManager.setup({
+    SettingsManager.configure({
       serverUrl: '',
       apiVersion: '',
       apiDateFormat: 'YYYY-MM-DD',

@@ -1,5 +1,8 @@
+import { blue, green, purple, red, yellow } from '@mui/material/colors';
 import dayjs from 'dayjs';
-import { SettingsManager } from '@/shared/config/Config';
+import duration from 'dayjs/plugin/duration';
+
+import { MetricKey, MetricName } from '@/entities/metric/types/Base';
 import {
   ChartSettings,
   ChartType,
@@ -16,11 +19,9 @@ import {
   ResponseTimesLineChartSettings,
   YAxisSettings
 } from '@/entities/preferences/types/ChartSettings';
-import { blue, green, purple, red, yellow } from '@mui/material/colors';
-import { MetricKey, MetricName } from '@/entities/metric/types/Base';
-import { LineChartYAxis } from '@/shared/ui/charts/Models';
+import { SettingsManager } from '@/shared/config';
 import { Datetime } from '@/shared/types/Datetime';
-import duration from 'dayjs/plugin/duration';
+import { LineChartYAxis } from '@/shared/ui/charts/Models';
 
 dayjs.extend(duration);
 

@@ -1,10 +1,11 @@
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useCreateScenario } from '@/entities/scenario/api/scenarios-mutations';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
-import { CreateScenarioForm } from '@/features/scenario/ui/forms/CreateScenarioForm';
-import { CreateScenarioRequest } from '@/entities/scenario/types/Scenarios';
+
+import { useCreateScenario } from '@/entities/scenario';
 import { getDefaultCreateScenarioRequest } from '@/entities/scenario/lib/Utils';
+import { CreateScenarioRequest } from '@/entities/scenario/types/Scenarios';
+import { CreateScenarioForm } from '@/features/scenario/ui/forms/CreateScenarioForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type CreateScenarioModalProps = {
   modal: boolean;

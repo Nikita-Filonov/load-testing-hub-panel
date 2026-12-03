@@ -1,9 +1,11 @@
-import { afterEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { BaseRouterLink } from './BaseRouterLink';
-import { SettingsManager } from '@/shared/config/Config';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, expect, it, vi } from 'vitest';
+
+import { SettingsManager } from '@/shared/config';
+
+import { BaseRouterLink } from './BaseRouterLink';
 
 afterEach(() => vi.restoreAllMocks());
 

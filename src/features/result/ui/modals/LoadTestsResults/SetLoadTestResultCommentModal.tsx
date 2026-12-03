@@ -1,13 +1,12 @@
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useUpdateLoadTestResult } from '@/entities/result/api/load-test-results-mutations';
-import { useQuery } from '@tanstack/react-query';
-import { loadTestResultsApi } from '@/entities/result/api/load-test-results-api';
-import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
+
+import { useLoadTestResultDetailsQuery, useUpdateLoadTestResult } from '@/entities/result';
+import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
 import { UpdateLoadTestResultRequest } from '@/entities/result/types/LoadTestResults';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
 import { SetLoadTestResultCommentForm } from '@/features/result/ui/forms/LoadTestResults/SetLoadTestResultCommentForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type SetLoadTestResultCommentModalProps = {
   modal: boolean;
@@ -24,10 +23,11 @@ const SetLoadTestResultCommentModal: FC<SetLoadTestResultCommentModalProps> = ({
 
   const mutation = useUpdateLoadTestResult();
   const validationErrors = getValidationErrors(mutation.error);
-  const loadTestResultDetailsQuery = useQuery({
-    ...loadTestResultsApi.getLoadTestResultDetails(loadTestResultId, { scenarioId: scenario.id }),
-    enabled: Boolean(modal)
-  });
+  const loadTestResultDetailsQuery = useLoadTestResultDetailsQuery(
+    loadTestResultId,
+    { scenarioId: scenario.id },
+    { enabled: Boolean(modal) }
+  );
   const details = loadTestResultDetailsQuery.data?.details ?? INITIAL_LOAD_TEST_RESULTS.loadTestResultDetails;
   const [request, setRequest] = useState<UpdateLoadTestResultRequest>({
     comment: details.comment

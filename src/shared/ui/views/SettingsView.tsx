@@ -1,9 +1,11 @@
 import { Alert, Grid } from '@mui/material';
 import { FC, PropsWithChildren } from 'react';
-import { LoadingView } from './LoadingView';
-import { BaseToolbarView, ToolbarAction } from '@/shared/ui/toolbar/BaseToolbarView';
-import { ValidationError } from '@/shared/api/http/Models';
+
+import { ValidationError } from '@/shared/api/http';
 import { ValidationErrorsView } from '@/shared/ui/alerts/ValidationErrorsView';
+import { BaseToolbarView, ToolbarAction } from '@/shared/ui/toolbar/BaseToolbarView';
+
+import { LoadingView } from './LoadingView';
 
 type SettingsViewProps = {
   title: string;

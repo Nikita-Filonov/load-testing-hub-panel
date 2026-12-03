@@ -1,10 +1,11 @@
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useCreateIntegration } from '@/entities/integration/api/integrations-mutations';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
-import { CreateIntegrationRequest } from '@/entities/integration/types/Integrations';
+
+import { useCreateIntegration } from '@/entities/integration';
 import { getDefaultCreateIntegrationRequest } from '@/entities/integration/lib/Utils';
+import { CreateIntegrationRequest } from '@/entities/integration/types/Integrations';
 import { CreateIntegrationForm } from '@/features/integration/ui/forms/CreateIntegrationForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type CreateIntegrationModalProps = {
   modal: boolean;

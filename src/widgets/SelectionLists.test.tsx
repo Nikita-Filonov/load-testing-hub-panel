@@ -1,18 +1,19 @@
-import { AppQueryProvider } from '@/app/providers/AppQueryProvider';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { AppQueryProvider } from '@/app/providers/AppQueryProvider';
 import { createAppStore } from '@/app/store/Store';
-import { SettingsManager } from '@/shared/config/Config';
+import { setService } from '@/entities/service/model/Slice';
+import { SettingsManager } from '@/shared/config';
 import { mockDemoApi } from '@/test/fixtures/api';
 import responses from '@/test/fixtures/apiResponses.json';
-import { setService } from '@/entities/service/model/Slice';
-import ServiceSelectionListView from '@/widgets/services/ServiceSelectionListView';
 import ScenarioSelectionListView from '@/widgets/scenarios/ScenarioSelectionListView';
+import ServiceSelectionListView from '@/widgets/services/ServiceSelectionListView';
 
 beforeEach(() => {
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: 'YYYY-MM-DD',
@@ -26,7 +27,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 const CurrentPath = () => <span data-testid="path">{useLocation().pathname}</span>;

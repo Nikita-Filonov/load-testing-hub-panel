@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { SettingsManager } from '@/shared/config/Config';
+
+import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
+import { ScenarioTag } from '@/entities/scenario/types/Scenarios';
+import { SettingsManager } from '@/shared/config';
+
 import {
   buildLoadTestResultURL,
   buildResultsURL,
@@ -8,8 +12,6 @@ import {
   getLoadTestResultDuration,
   getLoadTestResultTitle
 } from './Utils';
-import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
-import { ScenarioTag } from '@/entities/scenario/types/Scenarios';
 
 const result = {
   id: 31,
@@ -21,14 +23,14 @@ const result = {
 } as LoadTestResult;
 
 describe('load test result presentation', () => {
-  afterEach(() => SettingsManager.setup(null));
+  afterEach(() => SettingsManager.configure(null));
 
   it('uses service and scenario names in the result title', () => {
     expect(getLoadTestResultTitle(result)).toBe('#31 Load tests for Checkout, Peak traffic scenario');
   });
 
   it('formats dates and duration using configured formats', () => {
-    SettingsManager.setup({
+    SettingsManager.configure({
       serverUrl: '',
       apiVersion: '',
       apiDateFormat: 'YYYY-MM-DD',

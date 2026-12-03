@@ -1,18 +1,21 @@
-import { cachedResponse } from '@/test/fixtures/query';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { createAppQueryClient } from '@/app/providers/query-client';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { createAppQueryClient } from '@/app/providers/query-client';
 import { createAppStore } from '@/app/store/Store';
-import { SettingsManager } from '@/shared/config/Config';
-import { CompareLoadTestResultsHistoryChartsView } from './CompareLoadTestResultsHistoryChartsView';
-import { mockDemoApi } from '@/test/fixtures/api';
 import { ChartWidgetType } from '@/entities/preferences/types/ChartSettings';
+import { SettingsManager } from '@/shared/config';
+import { mockDemoApi } from '@/test/fixtures/api';
 import { enableAllWidgetCharts } from '@/test/fixtures/charts';
+import { requestUrl } from '@/test/fixtures/http';
+import { cachedResponse } from '@/test/fixtures/query';
+
+import { CompareLoadTestResultsHistoryChartsView } from './CompareLoadTestResultsHistoryChartsView';
 
 beforeEach(() => {
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: 'YYYY-MM-DD',
@@ -26,7 +29,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 it('loads four metric series when another load test result is selected', async () => {
@@ -60,7 +63,7 @@ it('loads four metric series when another load test result is selected', async (
     vi
       .mocked(fetch)
       .mock.calls.filter(([url]) =>
-        new URL(url as string).pathname.startsWith('/api/v1/compares/compare-load-test-results-history-')
+        new URL(requestUrl(url)).pathname.startsWith('/api/v1/compares/compare-load-test-results-history-')
       )
   ).toHaveLength(4);
   expect(screen.queryByText('Average response time (ms)')).not.toBeInTheDocument();

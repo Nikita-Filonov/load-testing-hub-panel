@@ -1,12 +1,14 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { CreateIntegrationModal } from './CreateIntegrationModal';
-import { SettingsManager } from '@/shared/config/Config';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { SettingsManager } from '@/shared/config';
 import { mockSuccessfulFetch, readFetchCall } from '@/test/fixtures/http';
 import { renderWithStore } from '@/test/fixtures/render';
 
+import { CreateIntegrationModal } from './CreateIntegrationModal';
+
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: '',
@@ -19,7 +21,7 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 describe('CreateIntegrationModal', () => {
@@ -64,11 +66,11 @@ describe('CreateIntegrationModal', () => {
   it('shows URL validation errors without closing the form', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        status: 422,
-        json: async () => ({ detail: [{ loc: ['body', 'urlTemplate'], msg: 'Invalid template' }] })
-      })
+      vi
+        .fn()
+        .mockResolvedValue(
+          Response.json({ detail: [{ loc: ['body', 'urlTemplate'], msg: 'Invalid template' }] }, { status: 422 })
+        )
     );
     const setModal = vi.fn();
     renderWithStore(<CreateIntegrationModal modal setModal={setModal} serviceId={7} />);

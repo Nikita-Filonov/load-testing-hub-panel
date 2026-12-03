@@ -1,5 +1,6 @@
-import { useDeleteService } from '@/entities/service/api/services-mutations';
 import { FC } from 'react';
+
+import { useDeleteService } from '@/entities/service';
 import { DeleteModal } from '@/shared/ui/modals/DeleteModal';
 
 type DeleteServiceModalProps = {

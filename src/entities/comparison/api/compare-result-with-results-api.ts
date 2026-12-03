@@ -1,11 +1,16 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type {
   GetCompareResultWithResultsQuery,
   GetCompareResultWithResultsResponse
 } from '@/entities/comparison/types/CompareResultWithResults';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const compareResultWithResultsApi = {
-  getCompareResultWithResults(query: GetCompareResultWithResultsQuery) {
-    return resourceQuery<GetCompareResultWithResultsResponse>({ url: '/compares/compare-result-with-results', query });
-  }
-};
+import { getCompareResultWithResultsResponseSchema } from './compares-schema';
+
+export const getCompareResultWithResults = (
+  query: GetCompareResultWithResultsQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultWithResultsResponse> =>
+  httpClient()
+    .get('compares/compare-result-with-results', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultWithResultsResponseSchema.parse);

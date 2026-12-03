@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
-import { SettingsManager } from '@/shared/config/Config';
+
+import { SettingsManager } from '@/shared/config';
 
 export const getDefaultAnalyticsStartDatetime = () =>
   dayjs().add(-14, 'days').format(SettingsManager.apiDateTimeFormat);

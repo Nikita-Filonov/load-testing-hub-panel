@@ -1,10 +1,11 @@
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useCreateService } from '@/entities/service/api/services-mutations';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
-import { CreateServiceForm } from '@/features/service/ui/forms/CreateServiceForm';
-import { CreateServiceRequest } from '@/entities/service/types/Services';
+
+import { useCreateService } from '@/entities/service';
 import { getDefaultCreateServiceRequest } from '@/entities/service/lib/Utils';
+import { CreateServiceRequest } from '@/entities/service/types/Services';
+import { CreateServiceForm } from '@/features/service/ui/forms/CreateServiceForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type CreateServiceModalProps = {
   modal: boolean;

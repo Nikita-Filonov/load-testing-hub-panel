@@ -1,12 +1,11 @@
 import CheckIcon from '@mui/icons-material/Check';
 import { Alert } from '@mui/material';
-import { useQuery } from '@tanstack/react-query';
-import { useRef, useState, type ReactNode } from 'react';
-import { compareSettingsApi } from '@/entities/comparison/api/compare-settings-api';
-import { useUpdateCompareSettings } from '@/entities/comparison/api/compare-settings-mutations';
+import { type ReactNode, useRef, useState } from 'react';
+
+import { useCompareSettingsQuery, useUpdateCompareSettings } from '@/entities/comparison';
 import type { CompareSettings, UpdateCompareSettingsRequest } from '@/entities/comparison/types/CompareSettings';
 import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
+import { getValidationErrors } from '@/shared/api/http';
 import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { SettingsView } from '@/shared/ui/views/SettingsView';
 
@@ -37,7 +36,7 @@ function ServiceSettingsForm<K extends Field>({
   alert,
   children
 }: Props<K> & { serviceId: number }) {
-  const query = useQuery({ ...compareSettingsApi.getCompareSettings(serviceId), enabled: Boolean(serviceId) });
+  const query = useCompareSettingsQuery(serviceId, { enabled: Boolean(serviceId) });
   const mutation = useUpdateCompareSettings();
   const [draft, setDraft] = useState<CompareSettings[K]>();
   const value = draft ?? query.data?.settings[field];

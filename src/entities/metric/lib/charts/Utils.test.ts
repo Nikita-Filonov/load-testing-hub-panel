@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { SettingsManager } from '@/shared/config/Config';
+
+import { ChartType, ChartWidgetType } from '@/entities/preferences/types/ChartSettings';
+import { SettingsManager } from '@/shared/config';
+
 import {
   getDefaultCoreChartSettings,
   getDefaultCoreChartWidgetSettings,
@@ -9,7 +12,6 @@ import {
   msValueFormatter,
   sliceRangeData
 } from './Utils';
-import { ChartType, ChartWidgetType } from '@/entities/preferences/types/ChartSettings';
 
 describe('chart data helpers', () => {
   it('keeps both range endpoints', () => {
@@ -17,7 +19,7 @@ describe('chart data helpers', () => {
   });
 
   it('formats the time range using the configured API formats', () => {
-    SettingsManager.setup({
+    SettingsManager.configure({
       serverUrl: '',
       apiVersion: '',
       apiDateFormat: 'YYYY-MM-DD',

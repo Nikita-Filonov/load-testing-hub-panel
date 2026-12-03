@@ -1,35 +1,51 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/CompareMethodResultsHistory';
+import type {
   GetCompareResultsHistoryNumberOfRequestsResponse,
   GetCompareResultsHistoryNumberOfUsersResponse,
   GetCompareResultsHistoryRequestsPerSecondResponse,
   GetCompareResultsHistoryResponseTimesResponse
 } from '@/entities/comparison/types/CompareResultsHistory';
-import { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/CompareMethodResultsHistory';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const compareMethodResultsHistoryApi = {
-  getCompareMethodResultsHistoryResponseTimes(query: GetCompareMethodResultsHistoryQuery) {
-    return resourceQuery<GetCompareResultsHistoryResponseTimesResponse>({
-      url: '/compares/compare-method-results-history-response-times',
-      query
-    });
-  },
-  getCompareMethodResultsHistoryNumberOfUsers(query: GetCompareMethodResultsHistoryQuery) {
-    return resourceQuery<GetCompareResultsHistoryNumberOfUsersResponse>({
-      url: '/compares/compare-method-results-history-number-of-users',
-      query
-    });
-  },
-  getCompareMethodResultsHistoryNumberOfRequests(query: GetCompareMethodResultsHistoryQuery) {
-    return resourceQuery<GetCompareResultsHistoryNumberOfRequestsResponse>({
-      url: '/compares/compare-method-results-history-number-of-requests',
-      query
-    });
-  },
-  getCompareMethodResultsHistoryRequestsPerSecond(query: GetCompareMethodResultsHistoryQuery) {
-    return resourceQuery<GetCompareResultsHistoryRequestsPerSecondResponse>({
-      url: '/compares/compare-method-results-history-requests-per-second',
-      query
-    });
-  }
-};
+import {
+  getCompareResultsHistoryNumberOfRequestsResponseSchema,
+  getCompareResultsHistoryNumberOfUsersResponseSchema,
+  getCompareResultsHistoryRequestsPerSecondResponseSchema,
+  getCompareResultsHistoryResponseTimesResponseSchema
+} from './compare-history-schema';
+
+export const getCompareMethodResultsHistoryResponseTimes = (
+  query: GetCompareMethodResultsHistoryQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultsHistoryResponseTimesResponse> =>
+  httpClient()
+    .get('compares/compare-method-results-history-response-times', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultsHistoryResponseTimesResponseSchema.parse);
+
+export const getCompareMethodResultsHistoryNumberOfUsers = (
+  query: GetCompareMethodResultsHistoryQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultsHistoryNumberOfUsersResponse> =>
+  httpClient()
+    .get('compares/compare-method-results-history-number-of-users', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultsHistoryNumberOfUsersResponseSchema.parse);
+
+export const getCompareMethodResultsHistoryNumberOfRequests = (
+  query: GetCompareMethodResultsHistoryQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultsHistoryNumberOfRequestsResponse> =>
+  httpClient()
+    .get('compares/compare-method-results-history-number-of-requests', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultsHistoryNumberOfRequestsResponseSchema.parse);
+
+export const getCompareMethodResultsHistoryRequestsPerSecond = (
+  query: GetCompareMethodResultsHistoryQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultsHistoryRequestsPerSecondResponse> =>
+  httpClient()
+    .get('compares/compare-method-results-history-requests-per-second', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultsHistoryRequestsPerSecondResponseSchema.parse);

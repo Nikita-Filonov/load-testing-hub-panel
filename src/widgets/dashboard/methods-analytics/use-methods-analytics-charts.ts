@@ -1,11 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
-import { methodsAnalyticsApi } from '@/entities/analytics/api/methods-analytics-api';
+import {
+  useMethodsNumberOfRequestsAnalyticsQuery,
+  useMethodsRequestsPerSecondAnalyticsQuery,
+  useMethodsResponseTimesAnalyticsQuery
+} from '@/entities/analytics';
 import { GetMethodsAnalyticsQuery } from '@/entities/analytics/types/MethodsAnalytics';
 
 export function useMethodsAnalyticsCharts(query: GetMethodsAnalyticsQuery) {
   return {
-    responseTimes: useQuery(methodsAnalyticsApi.getResponseTimesAnalytics(query)),
-    numberOfRequests: useQuery(methodsAnalyticsApi.getNumberOfRequestsAnalytics(query)),
-    requestsPerSecond: useQuery(methodsAnalyticsApi.getRequestsPerSecondAnalytics(query))
+    responseTimes: useMethodsResponseTimesAnalyticsQuery(query),
+    numberOfRequests: useMethodsNumberOfRequestsAnalyticsQuery(query),
+    requestsPerSecond: useMethodsRequestsPerSecondAnalyticsQuery(query)
   };
 }

@@ -1,7 +1,9 @@
-import { expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
-import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
+import { expect, it, vi } from 'vitest';
+
 import { mockDemoApi } from '@/test/fixtures/api';
+import { requestUrl } from '@/test/fixtures/http';
+import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
 
 setupRouteTests();
 
@@ -34,7 +36,7 @@ it.each([
     expect(await screen.findAllByText(new RegExp(label), {}, { timeout: 12000 })).not.toHaveLength(0);
     expect(store.getState().services.service.id).toBe(3);
     await waitFor(() => {
-      const calls = vi.mocked(fetch).mock.calls.map(([url]) => new URL(url as string).pathname);
+      const calls = vi.mocked(fetch).mock.calls.map(([url]) => new URL(requestUrl(url)).pathname);
       expect(calls).toContain(`/api/v1${endpoint}`);
     });
   },

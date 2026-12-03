@@ -1,15 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { invalidateResources } from '@/shared/api/http/resource';
-import { compareSettingsApi } from './compare-settings-api';
+
+import { updateCompareSettings } from '@/entities/comparison/api/compare-settings-api';
+import { compareSettingsOptions } from '@/entities/comparison/api/compare-settings-query';
 import { UpdateCompareSettingsRequest } from '@/entities/comparison/types/CompareSettings';
+import { invalidateResources } from '@/shared/api/query';
 
 export function useUpdateCompareSettings() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ serviceId, request }: { serviceId: number; request: UpdateCompareSettingsRequest }) =>
-      compareSettingsApi.updateCompareSettings(serviceId, request),
+      updateCompareSettings(serviceId, request),
     onSuccess: async (data, { serviceId }) => {
-      client.setQueryData(compareSettingsApi.getCompareSettings(serviceId).queryKey, data);
+      client.setQueryData(compareSettingsOptions(serviceId).queryKey, data);
       await invalidateResources(client, 'compares');
     }
   });

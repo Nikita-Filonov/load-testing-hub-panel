@@ -1,9 +1,14 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import { GetResultsHistoryResponse } from '@/entities/result/types/ResultsHistory';
-import { GetLoadTestResultsHistoryQuery } from '@/entities/result/types/LoadTestResultsHistory';
+import type { GetLoadTestResultsHistoryQuery } from '@/entities/result/types/LoadTestResultsHistory';
+import type { GetResultsHistoryResponse } from '@/entities/result/types/ResultsHistory';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const loadTestResultsHistoryApi = {
-  getLoadTestResultsHistory(query: GetLoadTestResultsHistoryQuery) {
-    return resourceQuery<GetResultsHistoryResponse>({ url: '/load-test-results-history', query });
-  }
-};
+import { getResultsHistoryResponseSchema } from './results-history-schema';
+
+export const getLoadTestResultsHistory = (
+  query: GetLoadTestResultsHistoryQuery,
+  signal?: AbortSignal
+): Promise<GetResultsHistoryResponse> =>
+  httpClient()
+    .get('load-test-results-history', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getResultsHistoryResponseSchema.parse);

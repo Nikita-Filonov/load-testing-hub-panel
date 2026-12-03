@@ -1,12 +1,14 @@
-import { useSearchParams, To } from 'react-router-dom';
 import { useEffect, useMemo } from 'react';
-import { AppRoutes } from '@/shared/lib/navigation/Routing';
-import { useAppNavigation } from '@/shared/lib/navigation/Hooks';
-import { useServicesNavigation } from '@/entities/service/lib/Hooks';
-import { getQueryString } from '@/shared/api/http/Utils';
-import { buildMethodURL } from './Utils';
-import { formatRouteTemplate } from '@/shared/lib/navigation/Utils';
+import { To, useSearchParams } from 'react-router-dom';
+
 import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { useServicesNavigation } from '@/entities/service/lib/Hooks';
+import { getQueryString } from '@/shared/api/http';
+import { useAppNavigation } from '@/shared/lib/navigation/Hooks';
+import { AppRoutes } from '@/shared/lib/navigation/Routing';
+import { formatRouteTemplate } from '@/shared/lib/navigation/Utils';
+
+import { buildMethodURL } from './Utils';
 
 type GetMethodURLParams = {
   method: string;

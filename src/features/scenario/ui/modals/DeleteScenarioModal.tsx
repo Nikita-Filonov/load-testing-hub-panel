@@ -1,5 +1,6 @@
-import { useDeleteScenario } from '@/entities/scenario/api/scenarios-mutations';
 import { FC } from 'react';
+
+import { useDeleteScenario } from '@/entities/scenario';
 import { DeleteModal } from '@/shared/ui/modals/DeleteModal';
 
 type DeleteScenarioModalProps = {

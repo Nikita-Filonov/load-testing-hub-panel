@@ -1,11 +1,11 @@
 import Box from '@mui/material/Box';
-import { BaseTextField } from '@/shared/ui/text-fields/BaseTextField';
+import { useMemo } from 'react';
+
 import { UpdateScenarioRequest } from '@/entities/scenario/types/Scenarios';
 import { ScenarioTagsMultipleAutocomplete } from '@/features/scenario/ui/autocompletes/ScenarioTagsMultipleAutocomplete';
+import { ValidationError, getValidationError } from '@/shared/api/http';
 import { BaseNumberTextField } from '@/shared/ui/text-fields/BaseNumberTextField';
-import { ValidationError } from '@/shared/api/http/Models';
-import { useMemo } from 'react';
-import { getValidationError } from '@/shared/api/http/Utils';
+import { BaseTextField } from '@/shared/ui/text-fields/BaseTextField';
 
 type CreateScenarioFormProps<T extends UpdateScenarioRequest> = {
   request: T;

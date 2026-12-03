@@ -1,11 +1,22 @@
-import { resourceQuery, writeResource } from '@/shared/api/http/resource';
-import { GetCompareSettingsResponse, UpdateCompareSettingsRequest } from '@/entities/comparison/types/CompareSettings';
+import type {
+  GetCompareSettingsResponse,
+  UpdateCompareSettingsRequest
+} from '@/entities/comparison/types/CompareSettings';
+import { httpClient } from '@/shared/api/http';
 
-export const compareSettingsApi = {
-  getCompareSettings(serviceId: number) {
-    return resourceQuery<GetCompareSettingsResponse>({ url: `/compare-settings/${serviceId}` });
-  },
-  updateCompareSettings(serviceId: number, request: UpdateCompareSettingsRequest) {
-    return writeResource<GetCompareSettingsResponse>('PATCH', { url: `/compare-settings/${serviceId}`, body: request });
-  }
-};
+import { getCompareSettingsResponseSchema } from './compare-settings-schema';
+
+export const getCompareSettings = (serviceId: number, signal?: AbortSignal): Promise<GetCompareSettingsResponse> =>
+  httpClient()
+    .get(`compare-settings/${serviceId}`, { signal })
+    .json<unknown>()
+    .then(getCompareSettingsResponseSchema.parse);
+
+export const updateCompareSettings = (
+  serviceId: number,
+  request: UpdateCompareSettingsRequest
+): Promise<GetCompareSettingsResponse> =>
+  httpClient()
+    .patch(`compare-settings/${serviceId}`, { json: request })
+    .json<unknown>()
+    .then(getCompareSettingsResponseSchema.parse);

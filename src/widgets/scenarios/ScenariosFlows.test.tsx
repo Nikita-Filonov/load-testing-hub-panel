@@ -1,9 +1,11 @@
-import { cachedResponse } from '@/test/fixtures/query';
-import { expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
+import { expect, it, vi } from 'vitest';
+
 import { mockDemoApi } from '@/test/fixtures/api';
 import apiResponses from '@/test/fixtures/apiResponses.json';
+import { requestUrl } from '@/test/fixtures/http';
+import { cachedResponse } from '@/test/fixtures/query';
+import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
 
 setupRouteTests();
 
@@ -13,7 +15,7 @@ const openScenarioMenu = async () => {
 };
 
 it('filters scenarios and opens the selected scenario details and settings', async () => {
-  const fetchMock = vi.mocked(fetch);
+  const fetchMock = mockDemoApi();
   const { queryClient } = renderRoute('/services/3/scenarios');
   const search = await screen.findByPlaceholderText('Search by name');
   fireEvent.change(search, { target: { value: 'regression' } });
@@ -40,7 +42,7 @@ it('filters scenarios and opens the selected scenario details and settings', asy
   await waitFor(() => {
     const request = fetchMock.mock.calls.find(
       ([url, options]) =>
-        new URL(url as string).pathname === '/api/v1/scenario-settings/5' && options?.method === 'PATCH'
+        new URL(requestUrl(url)).pathname === '/api/v1/scenario-settings/5' && options?.method === 'PATCH'
     );
     expect(JSON.parse(request![1]!.body as string).methodsSettings).toHaveLength(4);
   });
@@ -130,7 +132,7 @@ it('restores a scenario from a shared URL', async () => {
   const { store } = renderRoute('/services/3/results?scenarioId=5');
   await waitFor(() => expect(store.getState().scenarios.scenario.id).toBe(5));
   expect(await screen.findByText(/#64 Load tests for/, {}, { timeout: 12000 })).toBeInTheDocument();
-  expect(vi.mocked(fetch).mock.calls.some(([url]) => new URL(url as string).pathname.endsWith('/scenarios/5'))).toBe(
+  expect(vi.mocked(fetch).mock.calls.some(([url]) => new URL(requestUrl(url)).pathname.endsWith('/scenarios/5'))).toBe(
     true
   );
 });
@@ -159,4 +161,46 @@ it('shows scenario creation validation errors without adding a record', async ()
   fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }));
   expect(await screen.findByText('Scenario name is required')).toBeInTheDocument();
   expect(cachedResponse(queryClient, '/scenarios')?.scenarios).toHaveLength(3);
+});
+
+it('only enables saving once scenario settings have loaded successfully', async () => {
+  const errors = { 'GET /scenario-settings/5': { status: 503, body: {} } };
+  const api = mockDemoApi({}, errors);
+  renderRoute('/services/3/scenarios');
+  await openScenarioMenu();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Settings' }));
+  const dialog = within(await screen.findByRole('dialog', { name: 'Scenario settings' }));
+  await dialog.findByText('Could not load scenario settings.');
+  const confirm = dialog.getByRole('button', { name: 'Confirm' });
+  expect(confirm).toBeDisabled();
+  fireEvent.click(confirm);
+  expect(api.mock.calls.some(([, opts]) => opts?.method === 'PATCH')).toBe(false);
+  mockDemoApi();
+  fireEvent.click(dialog.getByRole('button', { name: 'Retry' }));
+  await dialog.findByText('GET /cart');
+  expect(confirm).toBeEnabled();
+});
+
+it('waits for the linked scenario before showing results after a temporary failure', async () => {
+  mockDemoApi({}, { 'GET /scenarios/5': { status: 503, body: {} } });
+  const { store } = renderRoute('/services/3/results?scenarioId=5');
+  await screen.findByText('Could not load the linked scenario.');
+  expect(screen.queryByText(/#64 Load tests for/)).not.toBeInTheDocument();
+  mockDemoApi();
+  fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+  await waitFor(() => expect(store.getState().scenarios.scenario.id).toBe(5));
+  expect(await screen.findByText(/#64 Load tests for/)).toBeInTheDocument();
+});
+
+it.each([
+  ['/services', 'services'],
+  ['/services/3/scenarios', 'scenarios']
+])('retries a failed collection at %s before displaying its entries', async (route, label) => {
+  mockDemoApi({}, { [`GET /${label}`]: { status: 503, body: {} } });
+  renderRoute(route);
+  await screen.findByText(`Could not load ${label}.`);
+  expect(screen.queryByText(`There is no ${label}`)).not.toBeInTheDocument();
+  mockDemoApi();
+  fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+  expect(await screen.findByPlaceholderText('Search by name')).toBeInTheDocument();
 });

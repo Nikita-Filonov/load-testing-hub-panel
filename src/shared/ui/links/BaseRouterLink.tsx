@@ -1,10 +1,11 @@
-import { Link as RouterLink, To } from 'react-router-dom';
+import LinkIcon from '@mui/icons-material/Link';
 import { Link } from '@mui/material';
-import { FC, PropsWithChildren } from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import LinkIcon from '@mui/icons-material/Link';
-import { SettingsManager } from '@/shared/config/Config';
+import { FC, PropsWithChildren } from 'react';
+import { Link as RouterLink, To } from 'react-router-dom';
+
+import { SettingsManager } from '@/shared/config';
 
 type BaseRouterLinkProps = {
   to: To;

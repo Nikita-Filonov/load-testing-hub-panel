@@ -1,17 +1,17 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useQuery } from '@tanstack/react-query';
-import { integrationsApi } from '@/entities/integration/api/integrations-api';
-import { SettingsView } from '@/shared/ui/views/SettingsView';
-import { useMemo, useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
-import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
 import List from '@mui/material/List';
-import { Integration } from '@/entities/integration/types/Integrations';
-import { IntegrationListItem } from '@/features/integration/ui/list-items/IntegrationListItem';
+import { useMemo, useState } from 'react';
+
+import { useIntegrationsQuery } from '@/entities/integration';
 import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
+import { Integration } from '@/entities/integration/types/Integrations';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { IntegrationListItem } from '@/features/integration/ui/list-items/IntegrationListItem';
 import { CreateIntegrationModal } from '@/features/integration/ui/modals/CreateIntegrationModal';
 import UpdateIntegrationModal from '@/features/integration/ui/modals/UpdateIntegrationModal';
+import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { SettingsView } from '@/shared/ui/views/SettingsView';
 import { IntegrationDetailsModal } from '@/widgets/integrations/ui/modals/IntegrationDetailsModal';
 
 const IntegrationsListView = () => {
@@ -23,10 +23,7 @@ const IntegrationsListView = () => {
   const [updateIntegrationModal, setUpdateIntegrationModal] = useState(false);
   const [integrationDetailsModal, setIntegrationDetailsModal] = useState(false);
 
-  const integrationsQuery = useQuery({
-    ...integrationsApi.getIntegrations({ serviceId: service.id }),
-    enabled: Boolean(service.id)
-  });
+  const integrationsQuery = useIntegrationsQuery({ serviceId: service.id }, { enabled: Boolean(service.id) });
   const integrations = integrationsQuery.data?.integrations ?? INITIAL_INTEGRATIONS.integrations;
 
   const filteredIntegrations = useMemo(

@@ -1,10 +1,12 @@
-import { compareSettingsApi } from '@/entities/comparison/api/compare-settings-api';
-import { cachedResponse } from '@/test/fixtures/query';
-import { expect, it, vi } from 'vitest';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
-import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
+import { expect, it, vi } from 'vitest';
+
+import { compareSettingsOptions } from '@/entities/comparison/api/compare-settings-query';
 import { mockDemoApi } from '@/test/fixtures/api';
 import apiResponses from '@/test/fixtures/apiResponses.json';
+import { stubFetch } from '@/test/fixtures/http';
+import { cachedResponse } from '@/test/fixtures/query';
+import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
 
 setupRouteTests();
 
@@ -72,7 +74,7 @@ it.each([
     expect(field).toHaveValue(initial);
     fireEvent.change(field, { target: { value: '0.2' } });
     errors[endpoint] = { status: 503, body: {} };
-    await act(() => queryClient.invalidateQueries({ queryKey: compareSettingsApi.getCompareSettings(3).queryKey }));
+    await act(() => queryClient.invalidateQueries({ queryKey: compareSettingsOptions(3).queryKey }));
     await screen.findByText(/Could not refresh comparison settings/);
     expect(save).toBeDisabled();
     expect(field).toHaveValue(0.2);
@@ -97,7 +99,7 @@ it('blocks saves during the initial read and an in-flight write and retains newe
     if (url.endsWith('/compare-settings/3')) await (options?.method === 'PATCH' ? write : read);
     return demoFetch(url, options);
   });
-  vi.stubGlobal('fetch', fetchMock);
+  stubFetch(fetchMock);
   renderRoute('/services/3/settings/compare-weights');
   const save = await screen.findByRole('button', { name: 'Save settings' });
   expect(save).toBeDisabled();

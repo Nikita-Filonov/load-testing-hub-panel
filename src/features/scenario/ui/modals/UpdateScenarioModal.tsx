@@ -1,13 +1,12 @@
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useUpdateScenario } from '@/entities/scenario/api/scenarios-mutations';
-import { useQuery } from '@tanstack/react-query';
-import { scenariosApi } from '@/entities/scenario/api/scenarios-api';
-import { INITIAL_SCENARIOS } from '@/entities/scenario/model/InitialState';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
-import { CreateScenarioForm } from '@/features/scenario/ui/forms/CreateScenarioForm';
-import { UpdateScenarioRequest } from '@/entities/scenario/types/Scenarios';
+
+import { useScenarioDetailsQuery, useUpdateScenario } from '@/entities/scenario';
 import { getDefaultUpdateScenarioRequest } from '@/entities/scenario/lib/Utils';
+import { INITIAL_SCENARIOS } from '@/entities/scenario/model/InitialState';
+import { UpdateScenarioRequest } from '@/entities/scenario/types/Scenarios';
+import { CreateScenarioForm } from '@/features/scenario/ui/forms/CreateScenarioForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type UpdateScenarioModalProps = {
   modal: boolean;
@@ -21,7 +20,7 @@ const UpdateScenarioModal: FC<UpdateScenarioModalProps> = (props) => {
   const validationErrors = getValidationErrors(mutation.error);
   const [request, setRequest] = useState<UpdateScenarioRequest>(getDefaultUpdateScenarioRequest());
 
-  const scenarioDetailsQuery = useQuery({ ...scenariosApi.getScenarioDetails(scenarioId), enabled: Boolean(modal) });
+  const scenarioDetailsQuery = useScenarioDetailsQuery(scenarioId, { enabled: Boolean(modal) });
   const details = scenarioDetailsQuery.data?.details ?? INITIAL_SCENARIOS.scenarioDetails;
 
   useEffect(() => {

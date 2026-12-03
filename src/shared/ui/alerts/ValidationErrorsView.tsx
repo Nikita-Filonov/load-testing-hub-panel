@@ -1,6 +1,8 @@
 import { Grid } from '@mui/material';
-import { ValidationError } from '@/shared/api/http/Models';
 import { FC } from 'react';
+
+import { ValidationError } from '@/shared/api/http';
+
 import { ValidationErrorAlert } from './ValidationErrorAlert';
 
 type Props = {

@@ -1,13 +1,12 @@
-import { getValidationErrors } from '@/shared/api/http/HTTPClient';
-import { useUpdateIntegration } from '@/entities/integration/api/integrations-mutations';
-import { useQuery } from '@tanstack/react-query';
-import { integrationsApi } from '@/entities/integration/api/integrations-api';
-import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
 import { FC, useEffect, useState } from 'react';
-import { UpdateIntegrationRequest } from '@/entities/integration/types/Integrations';
+
+import { useIntegrationQuery, useUpdateIntegration } from '@/entities/integration';
 import { getDefaultUpdateIntegrationRequest } from '@/entities/integration/lib/Utils';
+import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
+import { UpdateIntegrationRequest } from '@/entities/integration/types/Integrations';
 import { CreateIntegrationForm } from '@/features/integration/ui/forms/CreateIntegrationForm';
+import { getValidationErrors } from '@/shared/api/http';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
 
 type UpdateIntegrationModalProps = {
   modal: boolean;
@@ -21,7 +20,7 @@ const UpdateIntegrationModal: FC<UpdateIntegrationModalProps> = (props) => {
   const validationErrors = getValidationErrors(mutation.error);
   const [request, setRequest] = useState<UpdateIntegrationRequest>(getDefaultUpdateIntegrationRequest());
 
-  const integrationQuery = useQuery({ ...integrationsApi.getIntegration(integrationId), enabled: Boolean(modal) });
+  const integrationQuery = useIntegrationQuery(integrationId, { enabled: Boolean(modal) });
   const integration = integrationQuery.data?.integration ?? INITIAL_INTEGRATIONS.integration;
 
   useEffect(() => {

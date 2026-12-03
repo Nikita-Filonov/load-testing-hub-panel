@@ -1,9 +1,9 @@
 import Box from '@mui/material/Box';
-import { CreateServiceRequest } from '@/entities/service/types/Services';
 import { FC, useMemo } from 'react';
+
+import { CreateServiceRequest } from '@/entities/service/types/Services';
+import { ValidationError, getValidationError } from '@/shared/api/http';
 import { BaseTextField } from '@/shared/ui/text-fields/BaseTextField';
-import { ValidationError } from '@/shared/api/http/Models';
-import { getValidationError } from '@/shared/api/http/Utils';
 
 type CreateServiceFormProps = {
   request: CreateServiceRequest;

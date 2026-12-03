@@ -1,10 +1,10 @@
-import Box from '@mui/material/Box';
-import { BaseTextField } from '@/shared/ui/text-fields/BaseTextField';
-import { UpdateLoadTestResultRequest } from '@/entities/result/types/LoadTestResults';
-import { FC, useMemo } from 'react';
 import { Button } from '@mui/material';
-import { ValidationError } from '@/shared/api/http/Models';
-import { getValidationError } from '@/shared/api/http/Utils';
+import Box from '@mui/material/Box';
+import { FC, useMemo } from 'react';
+
+import { UpdateLoadTestResultRequest } from '@/entities/result/types/LoadTestResults';
+import { ValidationError, getValidationError } from '@/shared/api/http';
+import { BaseTextField } from '@/shared/ui/text-fields/BaseTextField';
 
 type SetLoadTestResultCommentFormProps = {
   request: UpdateLoadTestResultRequest;

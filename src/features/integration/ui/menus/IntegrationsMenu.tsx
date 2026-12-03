@@ -1,13 +1,12 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useBuildIntegrationURL } from '@/entities/integration/api/integrations-mutations';
-import { useQuery } from '@tanstack/react-query';
-import { integrationsApi } from '@/entities/integration/api/integrations-api';
-import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import { FC, useState } from 'react';
+
+import { useBuildIntegrationURL, useShortIntegrationsQuery } from '@/entities/integration';
+import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
 import { ShortIntegration } from '@/entities/integration/types/Integrations';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
 import { IntegrationMenuItem } from '@/features/integration/ui/menu-items/IntegrationMenuItem';
 import { BaseMenu } from '@/shared/ui/menus/BaseMenu';
-import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 
 type Props = {
   loadTestResultId: number;
@@ -19,10 +18,7 @@ const IntegrationsMenu: FC<Props> = ({ loadTestResultId }) => {
   const mutation = useBuildIntegrationURL();
   const [menu, setMenu] = useState<null | HTMLElement>(null);
 
-  const shortIntegrationsQuery = useQuery({
-    ...integrationsApi.getShortIntegrations({ serviceId: service.id }),
-    enabled: Boolean(service.id)
-  });
+  const shortIntegrationsQuery = useShortIntegrationsQuery({ serviceId: service.id }, { enabled: Boolean(service.id) });
   const integrations = shortIntegrationsQuery.data?.integrations ?? INITIAL_INTEGRATIONS.shortIntegrations;
 
   const onClose = () => setMenu(null);

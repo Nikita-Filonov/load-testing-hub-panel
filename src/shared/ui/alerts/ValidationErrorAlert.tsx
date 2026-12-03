@@ -1,6 +1,7 @@
-import { FC } from 'react';
 import { Alert } from '@mui/material';
-import { ValidationError } from '@/shared/api/http/Models';
+import { FC } from 'react';
+
+import { ValidationError } from '@/shared/api/http';
 
 type Props = {
   error: ValidationError;

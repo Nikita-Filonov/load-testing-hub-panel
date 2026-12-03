@@ -1,10 +1,11 @@
-import { LoadTestResult, ShortLoadTestResult } from '@/entities/result/types/LoadTestResults';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
-import { SettingsManager } from '@/shared/config/Config';
+
+import type { LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
+import { LoadTestResult, ShortLoadTestResult } from '@/entities/result/types/LoadTestResults';
+import { SettingsManager } from '@/shared/config';
 import { AppRoutes } from '@/shared/lib/navigation/Routing';
 import { formatRouteTemplate } from '@/shared/lib/navigation/Utils';
-import type { LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
 
 dayjs.extend(duration);
 

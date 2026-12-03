@@ -1,14 +1,16 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type {
   GetCompareResultWithAveragesQuery,
   GetCompareResultWithAveragesResponse
 } from '@/entities/comparison/types/CompareResultWithAverages';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const compareResultWithAveragesApi = {
-  getCompareResultWithAverages(query: GetCompareResultWithAveragesQuery) {
-    return resourceQuery<GetCompareResultWithAveragesResponse>({
-      url: '/compares/compare-result-with-averages',
-      query
-    });
-  }
-};
+import { getCompareResultWithAveragesResponseSchema } from './compares-schema';
+
+export const getCompareResultWithAverages = (
+  query: GetCompareResultWithAveragesQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultWithAveragesResponse> =>
+  httpClient()
+    .get('compares/compare-result-with-averages', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultWithAveragesResponseSchema.parse);

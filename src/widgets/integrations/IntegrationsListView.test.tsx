@@ -1,12 +1,14 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import IntegrationsListView from './IntegrationsListView';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
 import { setService } from '@/entities/service/model/Slice';
-import { SettingsManager } from '@/shared/config/Config';
+import { SettingsManager } from '@/shared/config';
 import { mockSuccessfulFetch, readFetchCall } from '@/test/fixtures/http';
 import { renderWithStore } from '@/test/fixtures/render';
+
+import IntegrationsListView from './IntegrationsListView';
 
 const SetCurrentService = () => {
   const dispatch = useDispatch();
@@ -17,7 +19,7 @@ const SetCurrentService = () => {
 };
 
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: '',
@@ -30,7 +32,7 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 it('loads integrations for the selected service and filters by name', async () => {

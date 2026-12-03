@@ -1,19 +1,22 @@
-import { cachedResponse } from '@/test/fixtures/query';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { createAppQueryClient } from '@/app/providers/query-client';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { createAppQueryClient } from '@/app/providers/query-client';
 import { createAppStore } from '@/app/store/Store';
-import { SettingsManager } from '@/shared/config/Config';
-import { CompareMethodResultsHistoryChartsView } from './CompareMethodResultsHistoryChartsView';
-import { mockDemoApi } from '@/test/fixtures/api';
-import { ProtocolType } from '@/entities/result/types/MethodResults';
 import { ChartWidgetType } from '@/entities/preferences/types/ChartSettings';
+import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { SettingsManager } from '@/shared/config';
+import { mockDemoApi } from '@/test/fixtures/api';
 import { enableAllWidgetCharts } from '@/test/fixtures/charts';
+import { requestUrl } from '@/test/fixtures/http';
+import { cachedResponse } from '@/test/fixtures/query';
+
+import { CompareMethodResultsHistoryChartsView } from './CompareMethodResultsHistoryChartsView';
 
 beforeEach(() => {
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: 'YYYY-MM-DD',
@@ -27,7 +30,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 it('loads all method history metrics for two runs and renders the selected charts', async () => {
@@ -62,7 +65,7 @@ it('loads all method history metrics for two runs and renders the selected chart
     ).toHaveLength(2);
   });
   expect(screen.getByText('Comparison charts for GET /cart method')).toBeInTheDocument();
-  const requests = vi.mocked(fetch).mock.calls.map(([url]) => new URL(url as string).pathname);
+  const requests = vi.mocked(fetch).mock.calls.map(([url]) => new URL(requestUrl(url)).pathname);
   expect(requests.filter((path) => path.startsWith('/api/v1/compares/compare-method-results-history-'))).toHaveLength(
     4
   );

@@ -1,47 +1,16 @@
-export interface Config {
-  serverUrl: string;
-  apiVersion: string;
-
-  apiDateFormat: string;
-  apiTimeFormat: string;
-
-  durationFormat: string;
-
-  pickerDateFormat: string;
-  pickerTimeFormat: string;
-}
+import { loadSettings } from './loader';
+import type { Config } from './schema';
+import { buildTimeConfig } from './sources';
 
 export class SettingsManager {
-  private static config: Config = {
-    serverUrl: '',
-    apiVersion: '',
+  private static config = buildTimeConfig();
 
-    apiDateFormat: '',
-    apiTimeFormat: '',
-
-    durationFormat: '',
-
-    pickerDateFormat: '',
-    pickerTimeFormat: ''
-  };
-
-  static setup(config: Partial<Config> | null) {
-    this.config = { ...this.getEnvConfig(), ...config };
+  static async setup(): Promise<void> {
+    this.config = await loadSettings();
   }
 
-  private static getEnvConfig(): Config {
-    return {
-      serverUrl: import.meta.env.VITE_SERVER_URL || '',
-      apiVersion: import.meta.env.VITE_API_VERSION || '',
-
-      apiDateFormat: import.meta.env.VITE_API_DATE_FORMAT || '',
-      apiTimeFormat: import.meta.env.VITE_API_TIME_FORMAT || '',
-
-      durationFormat: import.meta.env.VITE_DURATION_FORMAT || '',
-
-      pickerDateFormat: import.meta.env.VITE_PICKER_DATE_FORMAT || '',
-      pickerTimeFormat: import.meta.env.VITE_PICKER_TIME_FORMAT || ''
-    };
+  static configure(config: Partial<Config> | null): void {
+    this.config = { ...buildTimeConfig(), ...config };
   }
 
   static get appUrl(): string {

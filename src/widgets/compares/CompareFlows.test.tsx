@@ -1,8 +1,10 @@
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { expect, it, vi } from 'vitest';
+
 import { mockDemoApi } from '@/test/fixtures/api';
 import demo from '@/test/fixtures/apiResponses.json';
+import { requestUrl } from '@/test/fixtures/http';
 import { cachedResponse } from '@/test/fixtures/query';
-import { expect, it, vi } from 'vitest';
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
 
 setupRouteTests();
@@ -26,7 +28,7 @@ it('compares a result with a selected run and loads its comparison charts', asyn
   await waitFor(() => {
     const comparisons = vi
       .mocked(fetch)
-      .mock.calls.map(([url]) => new URL(String(url)))
+      .mock.calls.map(([url]) => new URL(requestUrl(url)))
       .filter((url) => url.pathname.endsWith('/compares/compare-result-with-results'));
     expect(comparisons.at(-1)?.searchParams.getAll('compareWithLoadTestResults')).toEqual(['62']);
   });
@@ -52,9 +54,9 @@ it.each([
   await waitFor(() => expect(store.getState().scenarios.scenario.id).toBe(5));
   expect(await screen.findByText(label)).toBeInTheDocument();
   await waitFor(() =>
-    expect(vi.mocked(fetch).mock.calls.some(([url]) => new URL(url as string).pathname === `/api/v1${endpoint}`)).toBe(
-      true
-    )
+    expect(
+      vi.mocked(fetch).mock.calls.some(([url]) => new URL(requestUrl(url)).pathname === `/api/v1${endpoint}`)
+    ).toBe(true)
   );
 });
 

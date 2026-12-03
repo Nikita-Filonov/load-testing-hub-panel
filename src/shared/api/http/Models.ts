@@ -1,4 +1,4 @@
 export interface ValidationError {
   msg: string;
-  loc: string[];
+  loc: (string | number)[];
 }

@@ -1,14 +1,16 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type {
   GetCompareResultWithScenarioQuery,
   GetCompareResultWithScenarioResponse
 } from '@/entities/comparison/types/CompareResultWithScenario';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const compareResultWithScenarioApi = {
-  getCompareResultWithScenario(query: GetCompareResultWithScenarioQuery) {
-    return resourceQuery<GetCompareResultWithScenarioResponse>({
-      url: '/compares/compare-result-with-scenario',
-      query
-    });
-  }
-};
+import { getCompareResultWithScenarioResponseSchema } from './compares-schema';
+
+export const getCompareResultWithScenario = (
+  query: GetCompareResultWithScenarioQuery,
+  signal?: AbortSignal
+): Promise<GetCompareResultWithScenarioResponse> =>
+  httpClient()
+    .get('compares/compare-result-with-scenario', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getCompareResultWithScenarioResponseSchema.parse);

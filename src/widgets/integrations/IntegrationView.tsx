@@ -1,22 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { integrationsApi } from '@/entities/integration/api/integrations-api';
-import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
-import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
-import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
 import { FC } from 'react';
-import { BoxView } from '@/shared/ui/views/BoxView';
+
+import { useIntegrationQuery } from '@/entities/integration';
+import { INITIAL_INTEGRATIONS } from '@/entities/integration/model/InitialState';
 import { IntegrationEnvironmentTypeLabel } from '@/entities/integration/ui/labels/IntegrationEnvironmentTypeLabel';
 import { IntegrationSystemTypeLabel } from '@/entities/integration/ui/labels/IntegrationSystemTypeLabel';
+import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
+import { BoxView } from '@/shared/ui/views/BoxView';
+import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
 
 type IntegrationViewProps = {
   integrationId: number;
 };
 
 const IntegrationView: FC<IntegrationViewProps> = ({ integrationId }) => {
-  const integrationQuery = useQuery({
-    ...integrationsApi.getIntegration(integrationId),
-    enabled: Boolean(integrationId)
-  });
+  const integrationQuery = useIntegrationQuery(integrationId, { enabled: Boolean(integrationId) });
   const integration = integrationQuery.data?.integration ?? INITIAL_INTEGRATIONS.integration;
 
   return (

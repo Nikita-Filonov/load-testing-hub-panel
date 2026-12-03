@@ -1,12 +1,14 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { CreateServiceModal } from './CreateServiceModal';
-import { SettingsManager } from '@/shared/config/Config';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { SettingsManager } from '@/shared/config';
 import { mockSuccessfulFetch, readFetchCall } from '@/test/fixtures/http';
 import { renderWithStore } from '@/test/fixtures/render';
 
+import { CreateServiceModal } from './CreateServiceModal';
+
 beforeEach(() =>
-  SettingsManager.setup({
+  SettingsManager.configure({
     serverUrl: 'https://api.example.com',
     apiVersion: '/api/v1',
     apiDateFormat: '',
@@ -19,7 +21,7 @@ beforeEach(() =>
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  SettingsManager.setup(null);
+  SettingsManager.configure(null);
 });
 
 describe('CreateServiceModal', () => {
@@ -60,11 +62,11 @@ describe('CreateServiceModal', () => {
   it('keeps the modal open and shows server validation errors', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        status: 422,
-        json: async () => ({ detail: [{ loc: ['body', 'name'], msg: 'Name is required' }] })
-      })
+      vi
+        .fn()
+        .mockResolvedValue(
+          Response.json({ detail: [{ loc: ['body', 'name'], msg: 'Name is required' }] }, { status: 422 })
+        )
     );
     const setModal = vi.fn();
     renderWithStore(<CreateServiceModal modal setModal={setModal} />);

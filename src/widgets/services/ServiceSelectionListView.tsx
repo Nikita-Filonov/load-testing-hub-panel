@@ -1,16 +1,16 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useQuery } from '@tanstack/react-query';
-import { servicesApi } from '@/entities/service/api/services-api';
-import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
 import List from '@mui/material/List';
-import { useDispatch } from 'react-redux';
-import { Service } from '@/entities/service/types/Services';
 import { FC, useMemo, useState } from 'react';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import { ServiceSelectionListItem } from '@/entities/service/ui/list-items/ServiceSelectionListItem';
+import { useDispatch } from 'react-redux';
+
 import { useLoadTestResultsNavigation } from '@/entities/result/lib/Hooks';
-import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { useServicesQuery } from '@/entities/service';
+import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
 import { clearServicesState } from '@/entities/service/model/Slice';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { Service } from '@/entities/service/types/Services';
+import { ServiceSelectionListItem } from '@/entities/service/ui/list-items/ServiceSelectionListItem';
+import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { BoxView } from '@/shared/ui/views/BoxView';
 
 type Props = {
   onSelectServiceCallback?: () => void;
@@ -24,7 +24,7 @@ const ServiceSelectionListView: FC<Props> = ({ onSelectServiceCallback }) => {
   const { navigateResults } = useLoadTestResultsNavigation();
   const [search, setSearch] = useState('');
 
-  const servicesQuery = useQuery(servicesApi.getServices());
+  const servicesQuery = useServicesQuery();
   const services = servicesQuery.data?.services ?? INITIAL_SERVICES.services;
 
   const filteredServices = useMemo(

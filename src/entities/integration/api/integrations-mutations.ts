@@ -1,13 +1,19 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { invalidateResources } from '@/shared/api/http/resource';
-import { integrationsApi } from './integrations-api';
-import { CreateIntegrationRequest, UpdateIntegrationRequest } from '@/entities/integration/types/Integrations';
+
+import {
+  buildIntegrationURL,
+  createIntegration,
+  deleteIntegration,
+  updateIntegration
+} from '@/entities/integration/api/integrations-api';
 import { BuildIntegrationURLRequest } from '@/entities/integration/types/IntegrationBuilders';
+import { CreateIntegrationRequest, UpdateIntegrationRequest } from '@/entities/integration/types/Integrations';
+import { invalidateResources } from '@/shared/api/query';
 
 export function useCreateIntegration() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (request: CreateIntegrationRequest) => integrationsApi.createIntegration(request),
+    mutationFn: (request: CreateIntegrationRequest) => createIntegration(request),
     onSuccess: () => invalidateResources(client, 'integrations')
   });
 }
@@ -16,7 +22,7 @@ export function useUpdateIntegration() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ integrationId, request }: { integrationId: number; request: UpdateIntegrationRequest }) =>
-      integrationsApi.updateIntegration(integrationId, request),
+      updateIntegration(integrationId, request),
     onSuccess: () => invalidateResources(client, 'integrations')
   });
 }
@@ -24,13 +30,13 @@ export function useUpdateIntegration() {
 export function useDeleteIntegration() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (integrationId: number) => integrationsApi.deleteIntegration(integrationId),
+    mutationFn: (integrationId: number) => deleteIntegration(integrationId),
     onSuccess: () => invalidateResources(client, 'integrations')
   });
 }
 
 export function useBuildIntegrationURL() {
   return useMutation({
-    mutationFn: (request: BuildIntegrationURLRequest) => integrationsApi.buildIntegrationURL(request)
+    mutationFn: (request: BuildIntegrationURLRequest) => buildIntegrationURL(request)
   });
 }

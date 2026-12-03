@@ -1,16 +1,28 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type {
   GetMethodResultDetailsQuery,
   GetMethodResultDetailsResponse,
   GetMethodResultsQuery,
   GetMethodResultsResponse
 } from '@/entities/result/types/MethodResults';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const methodResultsApi = {
-  getMethodResults(query: GetMethodResultsQuery) {
-    return resourceQuery<GetMethodResultsResponse>({ url: '/method-results', query });
-  },
-  getMethodResultDetails(methodResultId: number, query: GetMethodResultDetailsQuery) {
-    return resourceQuery<GetMethodResultDetailsResponse>({ url: `/method-results/details/${methodResultId}`, query });
-  }
-};
+import { getMethodResultDetailsResponseSchema, getMethodResultsResponseSchema } from './method-results-schema';
+
+export const getMethodResults = (
+  query: GetMethodResultsQuery,
+  signal?: AbortSignal
+): Promise<GetMethodResultsResponse> =>
+  httpClient()
+    .get('method-results', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getMethodResultsResponseSchema.parse);
+
+export const getMethodResultDetails = (
+  methodResultId: number,
+  query: GetMethodResultDetailsQuery,
+  signal?: AbortSignal
+): Promise<GetMethodResultDetailsResponse> =>
+  httpClient()
+    .get(`method-results/details/${methodResultId}`, { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getMethodResultDetailsResponseSchema.parse);

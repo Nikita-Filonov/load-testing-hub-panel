@@ -1,18 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { servicesApi } from '@/entities/service/api/services-api';
-import { FC, useMemo, useState } from 'react';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
+import AddIcon from '@mui/icons-material/Add';
+import List from '@mui/material/List';
+import { FC, useState } from 'react';
+
+import { useLoadTestResultsNavigation } from '@/entities/result/lib/Hooks';
+import { useServicesQuery } from '@/entities/service';
+import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
 import { Service } from '@/entities/service/types/Services';
 import { ServiceListItem } from '@/features/service/ui/list-items/ServiceListItem';
-import { SettingsView } from '@/shared/ui/views/SettingsView';
-import UpdateServiceModal from '@/features/service/ui/modals/UpdateServiceModal';
-import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
 import { CreateServiceModal } from '@/features/service/ui/modals/CreateServiceModal';
-import AddIcon from '@mui/icons-material/Add';
-import { ServiceDetailsModal } from '@/widgets/services/ui/modals/ServiceDetailsModal';
+import UpdateServiceModal from '@/features/service/ui/modals/UpdateServiceModal';
 import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
-import { ListView } from '@/shared/ui/views/ListView';
-import { useLoadTestResultsNavigation } from '@/entities/result/lib/Hooks';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
+import { SettingsView } from '@/shared/ui/views/SettingsView';
+import { ServiceDetailsModal } from '@/widgets/services/ui/modals/ServiceDetailsModal';
 
 const ServicesListView: FC = () => {
   const { navigateResults } = useLoadTestResultsNavigation();
@@ -22,14 +23,7 @@ const ServicesListView: FC = () => {
   const [createServiceModal, setCreateServiceModal] = useState(false);
   const [serviceDetailsModal, setServiceDetailsModal] = useState(false);
 
-  const servicesQuery = useQuery(servicesApi.getServices());
-  const services = servicesQuery.data?.services ?? INITIAL_SERVICES.services;
-
-  const filteredServices = useMemo(
-    () => services.filter((service) => service.name.toLowerCase().includes(search.toLowerCase())),
-    [search, services]
-  );
-
+  const servicesQuery = useServicesQuery();
   const onViewService = (service: Service) => navigateResults(service.id);
 
   const onUpdateService = (service: Service) => {
@@ -46,26 +40,39 @@ const ServicesListView: FC = () => {
 
   return (
     <SettingsView title={'Services'} actions={[{ icon: <AddIcon />, onClick: onCreateService }]}>
-      {services.length === 0 && !servicesQuery.isFetching && (
-        <EmptyView
-          title={'There is no services'}
-          description={'To create a service, click on the plus sign in the upper right corner'}
-        />
-      )}
-      {services.length > 0 && !servicesQuery.isFetching && (
-        <SearchTextField sx={{ mb: 2, mt: 0 }} value={search} onChange={setSearch} placeholder={'Search by name'} />
-      )}
-      <ListView dense loading={servicesQuery.isFetching} containerSx={{ mt: 0 }}>
-        {filteredServices.map((item) => (
-          <ServiceListItem
-            key={item.id}
-            service={item}
-            onViewService={onViewService}
-            onUpdateService={onUpdateService}
-            onServiceDetails={onServiceDetails}
-          />
-        ))}
-      </ListView>
+      <QueryContent query={servicesQuery} label="services">
+        {({ services }) => (
+          <>
+            {services.length === 0 && (
+              <EmptyView
+                title={'There is no services'}
+                description={'To create a service, click on the plus sign in the upper right corner'}
+              />
+            )}
+            {services.length > 0 && (
+              <SearchTextField
+                sx={{ mb: 2, mt: 0 }}
+                value={search}
+                onChange={setSearch}
+                placeholder={'Search by name'}
+              />
+            )}
+            <List dense>
+              {services
+                .filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
+                .map((item) => (
+                  <ServiceListItem
+                    key={item.id}
+                    service={item}
+                    onViewService={onViewService}
+                    onUpdateService={onUpdateService}
+                    onServiceDetails={onServiceDetails}
+                  />
+                ))}
+            </List>
+          </>
+        )}
+      </QueryContent>
       <CreateServiceModal modal={createServiceModal} setModal={setCreateServiceModal} />
       <UpdateServiceModal modal={updateServiceModal} setModal={setUpdateServiceModal} serviceId={service.id} />
       <ServiceDetailsModal modal={serviceDetailsModal} setModal={setServiceDetailsModal} serviceId={service.id} />

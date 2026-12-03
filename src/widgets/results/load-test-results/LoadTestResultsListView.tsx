@@ -1,20 +1,21 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { loadTestResultsApi } from '@/entities/result/api/load-test-results-api';
-import { useState } from 'react';
 import { Box } from '@mui/material';
-import { BasePagination } from '@/shared/ui/pagination/BasePagination';
-import { LoadTestResultView } from './LoadTestResultView';
-import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
-import { ListView } from '@/shared/ui/views/ListView';
-import { LoadTestResultsToolbarView } from './LoadTestResultsToolbarView';
-import type { LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
+import { useState } from 'react';
+
+import { useLoadTestResultsQuery } from '@/entities/result';
 import { getDefaultLoadTestResultsFilters } from '@/entities/result/lib/Utils';
 import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
-import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
+import type { LoadTestResultsFilters } from '@/entities/result/types/LoadTestResults';
+import { LoadTestResult } from '@/entities/result/types/LoadTestResults';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
 import SetLoadTestResultCommentModal from '@/features/result/ui/modals/LoadTestsResults/SetLoadTestResultCommentModal';
+import { BasePagination } from '@/shared/ui/pagination/BasePagination';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { ListView } from '@/shared/ui/views/ListView';
+import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
+
+import { LoadTestResultsToolbarView } from './LoadTestResultsToolbarView';
+import { LoadTestResultView } from './LoadTestResultView';
 
 const limit = 20;
 
@@ -29,16 +30,16 @@ const LoadTestResultsListView = () => {
   const [scenarioDetailsModal, setScenarioDetailsModal] = useState(false);
   const [loadTestResultCommentModal, setLoadTestResultCommentModal] = useState(false);
 
-  const loadTestResultsQuery = useQuery({
-    ...loadTestResultsApi.getLoadTestResults({
+  const loadTestResultsQuery = useLoadTestResultsQuery(
+    {
       serviceId: service.id,
       scenarioId: scenario.id,
       limit,
       offset,
       ...filters
-    }),
-    enabled: Boolean(service.id)
-  });
+    },
+    { enabled: Boolean(service.id) }
+  );
   const loadTestResults = loadTestResultsQuery.data?.items ?? INITIAL_LOAD_TEST_RESULTS.loadTestResults;
   const loadTestResultsTotal = loadTestResultsQuery.data?.total ?? INITIAL_LOAD_TEST_RESULTS.loadTestResultsTotal;
 

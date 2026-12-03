@@ -1,17 +1,18 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { methodsApi } from '@/entities/method/api/methods-api';
-import { INITIAL_METHODS } from '@/entities/method/model/InitialState';
 import Box from '@mui/material/Box';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
 import { useMemo, useState } from 'react';
-import { ListView } from '@/shared/ui/views/ListView';
-import { MethodView } from './MethodView';
-import { MethodsToolbarView } from './MethodsToolbarView';
-import type { MethodsFilters } from '@/entities/method/types/Methods';
-import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+
+import { useMethodsQuery } from '@/entities/method';
 import { getDefaultMethodsFilters } from '@/entities/method/lib/Utils';
+import { INITIAL_METHODS } from '@/entities/method/model/InitialState';
+import type { MethodsFilters } from '@/entities/method/types/Methods';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { ListView } from '@/shared/ui/views/ListView';
+
+import { MethodsToolbarView } from './MethodsToolbarView';
+import { MethodView } from './MethodView';
 
 const MethodsListView = () => {
   const service = useSelectedService();
@@ -20,10 +21,10 @@ const MethodsListView = () => {
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState<MethodsFilters>(getDefaultMethodsFilters());
 
-  const methodsQuery = useQuery({
-    ...methodsApi.getMethods({ serviceId: service.id, scenarioId: scenario.id, ...filters }),
-    enabled: Boolean(service.id)
-  });
+  const methodsQuery = useMethodsQuery(
+    { serviceId: service.id, scenarioId: scenario.id, ...filters },
+    { enabled: Boolean(service.id) }
+  );
   const methods = methodsQuery.data?.methods ?? INITIAL_METHODS.methods;
 
   const filteredMethods = useMemo(

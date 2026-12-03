@@ -1,12 +1,12 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { compareAveragesWithScenarioApi } from '@/entities/comparison/api/compare-averages-with-scenario-api';
-import { QueryContent } from '@/shared/ui/views/QueryContent';
-import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
 import { FC } from 'react';
-import { LoadTestResultCompareView } from '@/widgets/compares/LoadTestResultCompareView';
+
+import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
+import { useCompareAveragesWithScenarioQuery } from '@/entities/comparison';
 import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
+import { LoadTestResultCompareView } from '@/widgets/compares/LoadTestResultCompareView';
 
 type CompareAveragesWithScenarioViewProps = {
   filters: AnalyticsFilters;
@@ -16,14 +16,14 @@ const CompareAveragesWithScenarioView: FC<CompareAveragesWithScenarioViewProps> 
   const service = useSelectedService();
   const scenario = useSelectedScenario();
 
-  const compareAveragesWithScenarioQuery = useQuery({
-    ...compareAveragesWithScenarioApi.getCompareAveragesWithScenario({
+  const compareAveragesWithScenarioQuery = useCompareAveragesWithScenarioQuery(
+    {
       ...filters,
       serviceId: service.id,
       scenarioId: scenario.id
-    }),
-    enabled: Boolean(scenario.name !== '')
-  });
+    },
+    { enabled: Boolean(scenario.name !== '') }
+  );
 
   if (scenario.name === '') return null;
 

@@ -1,25 +1,17 @@
-import { useQuery } from '@tanstack/react-query';
-import { compareLoadTestResultsHistoryApi } from '@/entities/comparison/api/compare-load-test-results-history-api';
+import {
+  useCompareLoadTestResultsHistoryNumberOfRequestsQuery,
+  useCompareLoadTestResultsHistoryNumberOfUsersQuery,
+  useCompareLoadTestResultsHistoryRequestsPerSecondQuery,
+  useCompareLoadTestResultsHistoryResponseTimesQuery
+} from '@/entities/comparison';
 import { GetCompareLoadTestResultsHistoryQuery } from '@/entities/comparison/types/CompareLoadTestResultsHistory';
 
 export function useCompareLoadTestResultsHistoryCharts(query: GetCompareLoadTestResultsHistoryQuery) {
   const enabled = query.compareWithLoadTestResults.length > 0;
   return {
-    responseTimes: useQuery({
-      ...compareLoadTestResultsHistoryApi.getCompareLoadTestResultsHistoryResponseTimes(query),
-      enabled
-    }),
-    numberOfUsers: useQuery({
-      ...compareLoadTestResultsHistoryApi.getCompareLoadTestResultsHistoryNumberOfUsers(query),
-      enabled
-    }),
-    numberOfRequests: useQuery({
-      ...compareLoadTestResultsHistoryApi.getCompareLoadTestResultsHistoryNumberOfRequests(query),
-      enabled
-    }),
-    requestsPerSecond: useQuery({
-      ...compareLoadTestResultsHistoryApi.getCompareLoadTestResultsHistoryRequestsPerSecond(query),
-      enabled
-    })
+    responseTimes: useCompareLoadTestResultsHistoryResponseTimesQuery(query, { enabled }),
+    numberOfUsers: useCompareLoadTestResultsHistoryNumberOfUsersQuery(query, { enabled }),
+    numberOfRequests: useCompareLoadTestResultsHistoryNumberOfRequestsQuery(query, { enabled }),
+    requestsPerSecond: useCompareLoadTestResultsHistoryRequestsPerSecondQuery(query, { enabled })
   };
 }

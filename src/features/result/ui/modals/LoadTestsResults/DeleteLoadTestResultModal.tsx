@@ -1,5 +1,6 @@
-import { useDeleteLoadTestResult } from '@/entities/result/api/load-test-results-mutations';
 import { FC } from 'react';
+
+import { useDeleteLoadTestResult } from '@/entities/result';
 import { DeleteModal } from '@/shared/ui/modals/DeleteModal';
 
 type DeleteLoadTestResultModalProps = {

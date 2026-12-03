@@ -1,19 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { servicesApi } from '@/entities/service/api/services-api';
-import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
-import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
-import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
 import { FC } from 'react';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import { ServiceNumberOfScenariosLabel } from '@/entities/service/ui/labels/ServiceNumberOfScenariosLabel';
+
+import { useServiceDetailsQuery } from '@/entities/service';
+import { INITIAL_SERVICES } from '@/entities/service/model/InitialState';
 import { ServiceNumberOfLoadTestResultsLabel } from '@/entities/service/ui/labels/ServiceNumberOfLoadTestResultsLabel';
+import { ServiceNumberOfScenariosLabel } from '@/entities/service/ui/labels/ServiceNumberOfScenariosLabel';
+import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
+import { BoxView } from '@/shared/ui/views/BoxView';
+import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
 
 type ServiceDetailsViewProps = {
   serviceId: number;
 };
 
 const ServiceDetailsView: FC<ServiceDetailsViewProps> = ({ serviceId }) => {
-  const serviceDetailsQuery = useQuery({ ...servicesApi.getServiceDetails(serviceId), enabled: Boolean(serviceId) });
+  const serviceDetailsQuery = useServiceDetailsQuery(serviceId, { enabled: Boolean(serviceId) });
   const details = serviceDetailsQuery.data?.details ?? INITIAL_SERVICES.serviceDetails;
 
   return (

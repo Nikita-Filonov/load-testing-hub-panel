@@ -1,15 +1,15 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { averageAnalyticsApi } from '@/entities/analytics/api/average-analytics-api';
-import { INITIAL_ANALYTICS } from '@/entities/analytics/model/InitialState';
 import { FC } from 'react';
-import { WidgetView } from '@/shared/ui/views/WidgetView';
-import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
-import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
+
+import { useAverageAnalyticsQuery } from '@/entities/analytics';
+import { INITIAL_ANALYTICS } from '@/entities/analytics/model/InitialState';
 import type { AnalyticsFilters } from '@/entities/analytics/types/ResultsAnalytics';
-import { PercentilesTable } from '@/entities/metric/ui/tables/percentiles/PercentilesTable';
 import { MetricName } from '@/entities/metric/types/Base';
+import { PercentilesTable } from '@/entities/metric/ui/tables/percentiles/PercentilesTable';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
+import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
+import { WidgetView } from '@/shared/ui/views/WidgetView';
 
 type AverageAnalyticsViewProps = {
   filters: AnalyticsFilters;
@@ -19,10 +19,10 @@ const AverageAnalyticsView: FC<AverageAnalyticsViewProps> = ({ filters }) => {
   const service = useSelectedService();
   const scenario = useSelectedScenario();
 
-  const averageAnalyticsQuery = useQuery({
-    ...averageAnalyticsApi.getAverageAnalytics({ serviceId: service.id, scenarioId: scenario.id, ...filters }),
-    enabled: Boolean(service.id)
-  });
+  const averageAnalyticsQuery = useAverageAnalyticsQuery(
+    { serviceId: service.id, scenarioId: scenario.id, ...filters },
+    { enabled: Boolean(service.id) }
+  );
   const analytics = averageAnalyticsQuery.data?.analytics ?? INITIAL_ANALYTICS.averageAnalytics;
 
   return (

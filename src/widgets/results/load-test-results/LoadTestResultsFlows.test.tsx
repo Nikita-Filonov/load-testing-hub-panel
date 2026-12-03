@@ -1,9 +1,11 @@
-import { cachedResponse } from '@/test/fixtures/query';
-import { expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
+import { expect, it, vi } from 'vitest';
+
 import { mockDemoApi } from '@/test/fixtures/api';
 import apiResponses from '@/test/fixtures/apiResponses.json';
+import { requestUrl } from '@/test/fixtures/http';
+import { cachedResponse } from '@/test/fixtures/query';
+import { renderRoute, setupRouteTests } from '@/test/fixtures/routes';
 
 setupRouteTests();
 
@@ -116,7 +118,7 @@ it('filters exceptions and opens the original error details', async () => {
   fireEvent.click(within(row).getByTestId('ArticleOutlinedIcon').closest('button')!);
   await screen.findByRole('dialog', { name: 'Exception result details' });
   expect(await screen.findByText('payments client: deadline of 2 seconds exceeded')).toBeInTheDocument();
-  expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes('/exception-results/details/137'))).toBe(
+  expect(vi.mocked(fetch).mock.calls.some(([url]) => requestUrl(url).includes('/exception-results/details/137'))).toBe(
     true
   );
 });

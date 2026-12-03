@@ -1,15 +1,26 @@
-import { resourceQuery } from '@/shared/api/http/resource';
-import {
+import type {
   GetExceptionResultDetailsResponse,
   GetExceptionResultsQuery,
   GetExceptionResultsResponse
 } from '@/entities/result/types/ExceptionResults';
+import { getQueryString, httpClient } from '@/shared/api/http';
 
-export const exceptionResultsApi = {
-  getExceptionResults(query: GetExceptionResultsQuery) {
-    return resourceQuery<GetExceptionResultsResponse>({ url: '/exception-results', query });
-  },
-  getExceptionResultDetails(exceptionResultId: number) {
-    return resourceQuery<GetExceptionResultDetailsResponse>({ url: `/exception-results/details/${exceptionResultId}` });
-  }
-};
+import { getExceptionResultDetailsResponseSchema, getExceptionResultsResponseSchema } from './exception-results-schema';
+
+export const getExceptionResults = (
+  query: GetExceptionResultsQuery,
+  signal?: AbortSignal
+): Promise<GetExceptionResultsResponse> =>
+  httpClient()
+    .get('exception-results', { searchParams: getQueryString(query), signal })
+    .json<unknown>()
+    .then(getExceptionResultsResponseSchema.parse);
+
+export const getExceptionResultDetails = (
+  exceptionResultId: number,
+  signal?: AbortSignal
+): Promise<GetExceptionResultDetailsResponse> =>
+  httpClient()
+    .get(`exception-results/details/${exceptionResultId}`, { signal })
+    .json<unknown>()
+    .then(getExceptionResultDetailsResponseSchema.parse);

@@ -1,15 +1,15 @@
-import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
-import { useQuery } from '@tanstack/react-query';
-import { loadTestResultsApi } from '@/entities/result/api/load-test-results-api';
-import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
-import { WidgetView } from '@/shared/ui/views/WidgetView';
-import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
 import { FC } from 'react';
-import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
-import { getLoadTestResultDates, getLoadTestResultDuration, getLoadTestResultTitle } from '@/entities/result/lib/Utils';
-import { LoadTestResultLabelsView } from '@/entities/result/ui/labels/LoadTestResults/LoadTestResultLabelsView';
+
 import { MetricName } from '@/entities/metric/types/Base';
 import { PercentilesTable } from '@/entities/metric/ui/tables/percentiles/PercentilesTable';
+import { useLoadTestResultDetailsQuery } from '@/entities/result';
+import { getLoadTestResultDates, getLoadTestResultDuration, getLoadTestResultTitle } from '@/entities/result/lib/Utils';
+import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/LoadTestResults/InitialState';
+import { LoadTestResultLabelsView } from '@/entities/result/ui/labels/LoadTestResults/LoadTestResultLabelsView';
+import { useSelectedScenario } from '@/entities/scenario/model/useSelectedScenario';
+import { BaseInfoRowView } from '@/shared/ui/views/BaseInfoRowView';
+import { WidgetInfoRowsView } from '@/shared/ui/views/WidgetInfoRowsView';
+import { WidgetView } from '@/shared/ui/views/WidgetView';
 
 type LoadTestResultDetailsViewProps = {
   loadTestResultId: number;
@@ -18,10 +18,11 @@ type LoadTestResultDetailsViewProps = {
 const LoadTestResultDetailsView: FC<LoadTestResultDetailsViewProps> = ({ loadTestResultId }) => {
   const scenario = useSelectedScenario();
 
-  const loadTestResultDetailsQuery = useQuery({
-    ...loadTestResultsApi.getLoadTestResultDetails(loadTestResultId, { scenarioId: scenario.id }),
-    enabled: Boolean(loadTestResultId)
-  });
+  const loadTestResultDetailsQuery = useLoadTestResultDetailsQuery(
+    loadTestResultId,
+    { scenarioId: scenario.id },
+    { enabled: Boolean(loadTestResultId) }
+  );
   const details = loadTestResultDetailsQuery.data?.details ?? INITIAL_LOAD_TEST_RESULTS.loadTestResultDetails;
 
   return (

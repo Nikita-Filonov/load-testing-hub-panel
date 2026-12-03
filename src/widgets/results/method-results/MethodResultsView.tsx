@@ -1,20 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { methodResultsApi } from '@/entities/result/api/method-results-api';
-import { INITIAL_METHOD_RESULTS } from '@/entities/result/model/MethodResults/InitialState';
+import Box from '@mui/material/Box';
 import { FC } from 'react';
+
+import { useMethodResultsQuery } from '@/entities/result';
+import { INITIAL_METHOD_RESULTS } from '@/entities/result/model/MethodResults/InitialState';
+
 import MethodResultsPercentilesView from './MethodResultsPercentilesView';
 import MethodResultsStatisticsView from './MethodResultsStatisticsView';
-import Box from '@mui/material/Box';
 
 type MethodResultsViewProps = {
   loadTestResultId: number;
 };
 
 const MethodResultsView: FC<MethodResultsViewProps> = ({ loadTestResultId }) => {
-  const methodResultsQuery = useQuery({
-    ...methodResultsApi.getMethodResults({ loadTestResultId }),
-    enabled: Boolean(loadTestResultId)
-  });
+  const methodResultsQuery = useMethodResultsQuery({ loadTestResultId }, { enabled: Boolean(loadTestResultId) });
   const results = methodResultsQuery.data?.results ?? INITIAL_METHOD_RESULTS.methodResults;
 
   return (

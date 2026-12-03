@@ -1,19 +1,20 @@
-import { useSelectedService } from '@/entities/service/model/useSelectedService';
-import { useQuery } from '@tanstack/react-query';
-import { scenariosApi } from '@/entities/scenario/api/scenarios-api';
-import { useMemo, useState } from 'react';
-import { Scenario } from '@/entities/scenario/types/Scenarios';
-import { ScenarioListItem } from '@/features/scenario/ui/list-items/ScenarioListItem';
-import List from '@mui/material/List';
-import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
-import { EmptyView } from '@/shared/ui/views/EmptyView';
-import UpdateScenarioSettingsModal from '@/widgets/scenarios/ui/modals/UpdateScenarioSettingsModal';
-import { SettingsView } from '@/shared/ui/views/SettingsView';
 import AddIcon from '@mui/icons-material/Add';
-import { CreateScenarioModal } from '@/features/scenario/ui/modals/CreateScenarioModal';
+import List from '@mui/material/List';
+import { useState } from 'react';
+
+import { useScenariosQuery } from '@/entities/scenario';
 import { INITIAL_SCENARIOS } from '@/entities/scenario/model/InitialState';
+import { Scenario } from '@/entities/scenario/types/Scenarios';
+import { useSelectedService } from '@/entities/service/model/useSelectedService';
+import { ScenarioListItem } from '@/features/scenario/ui/list-items/ScenarioListItem';
+import { CreateScenarioModal } from '@/features/scenario/ui/modals/CreateScenarioModal';
 import UpdateScenarioModal from '@/features/scenario/ui/modals/UpdateScenarioModal';
 import { SearchTextField } from '@/shared/ui/text-fields/SearchTextField';
+import { EmptyView } from '@/shared/ui/views/EmptyView';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
+import { SettingsView } from '@/shared/ui/views/SettingsView';
+import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/ScenarioDetailsModal';
+import UpdateScenarioSettingsModal from '@/widgets/scenarios/ui/modals/UpdateScenarioSettingsModal';
 
 const ScenariosListView = () => {
   const service = useSelectedService();
@@ -25,17 +26,7 @@ const ScenariosListView = () => {
   const [scenarioDetailsModal, setScenarioDetailsModal] = useState(false);
   const [scenarioSettingsModal, setScenarioSettingsModal] = useState(false);
 
-  const scenariosQuery = useQuery({
-    ...scenariosApi.getScenarios({ serviceId: service.id }),
-    enabled: Boolean(service.id)
-  });
-  const scenarios = scenariosQuery.data?.scenarios ?? INITIAL_SCENARIOS.scenarios;
-
-  const filteredScenarios = useMemo(
-    () => scenarios.filter((scenario) => scenario.name.toLowerCase().includes(search.toLowerCase())),
-    [search, scenarios]
-  );
-
+  const scenariosQuery = useScenariosQuery({ serviceId: service.id }, { enabled: Boolean(service.id) });
   const onCreateScenario = () => setCreateScenarioModal(true);
 
   const onUpdateScenario = (scenario: Scenario) => {
@@ -56,29 +47,41 @@ const ScenariosListView = () => {
   return (
     <SettingsView
       title={'Scenarios'}
-      loading={scenariosQuery.isFetching}
       actions={[{ icon: <AddIcon />, onClick: onCreateScenario, disabled: !service.id }]}
     >
-      {scenarios.length === 0 && !scenariosQuery.isFetching && (
-        <EmptyView
-          title={'There is no scenarios'}
-          description={'To create a scenario, click on the plus sign in the upper right corner'}
-        />
-      )}
-      {scenarios.length > 0 && !scenariosQuery.isFetching && (
-        <SearchTextField sx={{ mb: 2, mt: 0 }} value={search} onChange={setSearch} placeholder={'Search by name'} />
-      )}
-      <List dense>
-        {filteredScenarios.map((item) => (
-          <ScenarioListItem
-            key={item.id}
-            scenario={item}
-            onUpdateScenario={onUpdateScenario}
-            onScenarioDetails={onScenarioDetails}
-            onScenarioSettings={onScenarioSettings}
-          />
-        ))}
-      </List>
+      <QueryContent query={scenariosQuery} label="scenarios">
+        {({ scenarios }) => (
+          <>
+            {scenarios.length === 0 && (
+              <EmptyView
+                title={'There is no scenarios'}
+                description={'To create a scenario, click on the plus sign in the upper right corner'}
+              />
+            )}
+            {scenarios.length > 0 && (
+              <SearchTextField
+                sx={{ mb: 2, mt: 0 }}
+                value={search}
+                onChange={setSearch}
+                placeholder={'Search by name'}
+              />
+            )}
+            <List dense>
+              {scenarios
+                .filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
+                .map((item) => (
+                  <ScenarioListItem
+                    key={item.id}
+                    scenario={item}
+                    onUpdateScenario={onUpdateScenario}
+                    onScenarioDetails={onScenarioDetails}
+                    onScenarioSettings={onScenarioSettings}
+                  />
+                ))}
+            </List>
+          </>
+        )}
+      </QueryContent>
       <CreateScenarioModal modal={createScenarioModal} setModal={setCreateScenarioModal} serviceId={service.id} />
       <UpdateScenarioModal modal={updateScenarioModal} setModal={setUpdateScenarioModal} scenarioId={scenario.id} />
       <ScenarioDetailsModal modal={scenarioDetailsModal} setModal={setScenarioDetailsModal} scenarioId={scenario.id} />

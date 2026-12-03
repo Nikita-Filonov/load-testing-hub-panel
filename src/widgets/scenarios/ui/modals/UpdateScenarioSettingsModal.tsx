@@ -1,54 +1,48 @@
-import { useUpdateScenarioSettings } from '@/entities/scenario/api/scenario-settings-mutations';
-import { useQuery } from '@tanstack/react-query';
-import { scenarioSettingsApi } from '@/entities/scenario/api/scenario-settings-api';
-import { INITIAL_SCENARIOS } from '@/entities/scenario/model/InitialState';
-import { FC, useEffect, useState } from 'react';
-import { BaseModal } from '@/shared/ui/modals/BaseModal';
-import { UpdateScenarioSettingsRequest } from '@/entities/scenario/types/ScenarioSettings';
-import { UpdateScenarioSettingsView } from '@/widgets/scenarios/UpdateScenarioSettingsView';
-import { getDefaultUpdateScenarioSettingsRequest } from '@/entities/scenario/lib/Utils';
+import { Alert } from '@mui/material';
+import { useState } from 'react';
 
-type UpdateScenarioSettingsModalProps = {
+import { useScenarioSettingsQuery, useUpdateScenarioSettings } from '@/entities/scenario';
+import type { UpdateScenarioSettingsRequest } from '@/entities/scenario/types/ScenarioSettings';
+import { BaseModal } from '@/shared/ui/modals/BaseModal';
+import { QueryContent } from '@/shared/ui/views/QueryContent';
+import { UpdateScenarioSettingsView } from '@/widgets/scenarios/UpdateScenarioSettingsView';
+
+type Props = {
   modal: boolean;
   setModal: (modal: boolean) => void;
   scenarioId: number;
 };
 
-const UpdateScenarioSettingsModal: FC<UpdateScenarioSettingsModalProps> = (props) => {
-  const { modal, setModal, scenarioId } = props;
+function ScenarioSettingsDialog({ setModal, scenarioId }: Omit<Props, 'modal'>) {
+  const query = useScenarioSettingsQuery(scenarioId);
   const mutation = useUpdateScenarioSettings();
-  const [request, setRequest] = useState<UpdateScenarioSettingsRequest>(getDefaultUpdateScenarioSettingsRequest());
+  const [draft, setDraft] = useState<UpdateScenarioSettingsRequest>();
+  const request = draft ?? query.data?.settings;
 
-  const scenarioSettingsQuery = useQuery({
-    ...scenarioSettingsApi.getScenarioSettings(scenarioId),
-    enabled: Boolean(scenarioId && modal)
-  });
-  const settings = scenarioSettingsQuery.data?.settings ?? INITIAL_SCENARIOS.scenarioSettings;
-
-  useEffect(() => {
-    if (modal) {
-      setRequest(settings);
-    }
-  }, [modal, settings]);
-
-  const onClose = () => setModal(false);
-
-  const onUpdate = () => {
-    mutation.mutate({ scenarioId, request }, { onSuccess: onClose });
-  };
+  function save() {
+    if (!request || mutation.isPending) return;
+    mutation.mutate({ scenarioId, request }, { onSuccess: () => setModal(false) });
+  }
 
   return (
     <BaseModal
-      loading={scenarioSettingsQuery.isFetching}
-      title={'Scenario settings'}
-      modal={modal}
+      modal
       setModal={setModal}
-      onConfirm={onUpdate}
+      title="Scenario settings"
+      onConfirm={save}
+      confirmDisabled={!request}
       confirmLoading={mutation.isPending}
     >
-      <UpdateScenarioSettingsView request={request} setRequest={setRequest} scenarioId={scenarioId} />
+      {mutation.isError && <Alert severity="error">Could not save scenario settings.</Alert>}
+      <QueryContent query={query} label="scenario settings">
+        {({ settings }) => (
+          <UpdateScenarioSettingsView request={draft ?? settings} setRequest={setDraft} scenarioId={scenarioId} />
+        )}
+      </QueryContent>
     </BaseModal>
   );
-};
+}
 
-export default UpdateScenarioSettingsModal;
+export default function UpdateScenarioSettingsModal({ modal, scenarioId, setModal }: Props) {
+  return modal ? <ScenarioSettingsDialog key={scenarioId} scenarioId={scenarioId} setModal={setModal} /> : null;
+}

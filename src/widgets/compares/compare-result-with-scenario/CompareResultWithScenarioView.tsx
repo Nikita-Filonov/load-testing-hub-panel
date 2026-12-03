@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { compareResultWithScenarioApi } from '@/entities/comparison/api/compare-result-with-scenario-api';
+import { FC } from 'react';
+
+import { useCompareResultWithScenarioQuery } from '@/entities/comparison';
+import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
+import { BoxView } from '@/shared/ui/views/BoxView';
 import { QueryContent } from '@/shared/ui/views/QueryContent';
 import { LoadTestResultCompareView } from '@/widgets/compares/LoadTestResultCompareView';
 import { MethodResultsCompareView } from '@/widgets/compares/MethodResultsCompareView';
-import { FC } from 'react';
-import { BoxView } from '@/shared/ui/views/BoxView';
-import { CompareWidgetType } from '@/entities/comparison/types/CompareTableSettings';
 import ScenarioDetailsView from '@/widgets/scenarios/ScenarioDetailsView';
 
 type CompareResultWithScenarioViewProps = {
@@ -15,9 +15,7 @@ type CompareResultWithScenarioViewProps = {
 const CompareResultWithScenarioView: FC<CompareResultWithScenarioViewProps> = (props) => {
   const { loadTestResultId } = props;
 
-  const compareResultWithScenarioQuery = useQuery(
-    compareResultWithScenarioApi.getCompareResultWithScenario({ loadTestResultId })
-  );
+  const compareResultWithScenarioQuery = useCompareResultWithScenarioQuery({ loadTestResultId });
 
   return (
     <QueryContent query={compareResultWithScenarioQuery} label="comparison">

@@ -1,11 +1,12 @@
+import { SxProps, Theme } from '@mui/material';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { enUS } from 'date-fns/locale/en-US';
-import { FC } from 'react';
-import { SxProps, Theme } from '@mui/material';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { SettingsManager } from '@/shared/config/Config';
 import dayjs from 'dayjs';
+import { FC } from 'react';
+
+import { SettingsManager } from '@/shared/config';
 
 type BaseDateTimePickerProps = {
   sx?: SxProps<Theme>;
