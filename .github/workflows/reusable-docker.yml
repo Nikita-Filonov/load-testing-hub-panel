@@ -27,6 +27,8 @@ jobs:
           push: true
           context: .
           platforms: linux/amd64,linux/arm64
+          cache-from: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/load-testing-hub-panel:buildcache
+          cache-to: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/load-testing-hub-panel:buildcache,mode=max,ignore-error=true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/load-testing-hub-panel:latest
             ${{ secrets.DOCKER_USERNAME }}/load-testing-hub-panel:${{ github.ref_name }}

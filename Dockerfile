@@ -1,4 +1,5 @@
-FROM node:24-alpine AS build
+# The production bundle contains static assets shared by all target platforms.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
