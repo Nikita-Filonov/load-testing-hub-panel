@@ -1,10 +1,10 @@
-import type { GetCompareLoadTestResultsHistoryQuery } from '@/entities/comparison/types/CompareLoadTestResultsHistory';
+import type { GetCompareLoadTestResultsHistoryQuery } from '@/entities/comparison/types/compare-load-test-results-history';
 import type {
   GetCompareResultsHistoryNumberOfRequestsResponse,
   GetCompareResultsHistoryNumberOfUsersResponse,
   GetCompareResultsHistoryRequestsPerSecondResponse,
   GetCompareResultsHistoryResponseTimesResponse
-} from '@/entities/comparison/types/CompareResultsHistory';
+} from '@/entities/comparison/types/compare-results-history';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

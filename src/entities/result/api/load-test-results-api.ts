@@ -5,7 +5,7 @@ import type {
   GetLoadTestResultsResponse,
   UpdateLoadTestResultQuery,
   UpdateLoadTestResultRequest
-} from '@/entities/result/types/LoadTestResults';
+} from '@/entities/result/types/load-test-results';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getLoadTestResultDetailsResponseSchema, getLoadTestResultsResponseSchema } from './load-test-results-schema';

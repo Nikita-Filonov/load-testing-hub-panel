@@ -1,4 +1,4 @@
-import type { CompareResultsHistory } from '../types/CompareResultsHistory';
+import type { CompareResultsHistory } from '../types/compare-results-history';
 
 export function alignHistory<Metrics>(histories: CompareResultsHistory<Metrics>[]) {
   const offsets = new Set<number>();

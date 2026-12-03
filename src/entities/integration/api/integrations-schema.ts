@@ -1,6 +1,6 @@
 import * as z from 'zod/mini';
 
-import { IntegrationEnvironmentType, IntegrationSystemType } from '../types/Integrations';
+import { IntegrationEnvironmentType, IntegrationSystemType } from '../types/integrations';
 
 const shortIntegration = z.object({
   id: z.number(),

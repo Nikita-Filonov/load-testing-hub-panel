@@ -1,7 +1,7 @@
 import type {
   GetCompareResultWithResultsQuery,
   GetCompareResultWithResultsResponse
-} from '@/entities/comparison/types/CompareResultWithResults';
+} from '@/entities/comparison/types/compare-result-with-results';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getCompareResultWithResultsResponseSchema } from './compares-schema';

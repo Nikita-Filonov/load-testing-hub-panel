@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetIntegrationsQuery } from '@/entities/integration/types/Integrations';
+import type { GetIntegrationsQuery } from '@/entities/integration/types/integrations';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getIntegration, getIntegrations, getShortIntegrations } from './integrations-api';

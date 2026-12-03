@@ -3,7 +3,7 @@ import type {
   GetMethodsNumberOfRequestsAnalyticsResponse,
   GetMethodsRequestsPerSecondAnalyticsResponse,
   GetMethodsResponseTimesAnalyticsResponse
-} from '@/entities/analytics/types/MethodsAnalytics';
+} from '@/entities/analytics/types/methods-analytics';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

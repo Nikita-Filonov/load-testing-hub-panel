@@ -4,7 +4,7 @@ import {
   useCompareLoadTestResultsHistoryRequestsPerSecondQuery,
   useCompareLoadTestResultsHistoryResponseTimesQuery
 } from '@/entities/comparison';
-import { GetCompareLoadTestResultsHistoryQuery } from '@/entities/comparison/types/CompareLoadTestResultsHistory';
+import { GetCompareLoadTestResultsHistoryQuery } from '@/entities/comparison/types/compare-load-test-results-history';
 
 export function useCompareLoadTestResultsHistoryCharts(query: GetCompareLoadTestResultsHistoryQuery) {
   const enabled = query.compareWithLoadTestResults.length > 0;

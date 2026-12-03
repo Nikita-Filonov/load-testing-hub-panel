@@ -4,7 +4,7 @@ import {
   useResultsRequestsPerSecondAnalyticsQuery,
   useResultsResponseTimesAnalyticsQuery
 } from '@/entities/analytics';
-import { GetResultsAnalyticsQuery } from '@/entities/analytics/types/ResultsAnalytics';
+import { GetResultsAnalyticsQuery } from '@/entities/analytics/types/results-analytics';
 
 export function useResultsAnalyticsCharts(query: GetResultsAnalyticsQuery) {
   return {

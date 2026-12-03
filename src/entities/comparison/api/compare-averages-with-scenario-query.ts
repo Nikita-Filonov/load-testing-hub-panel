@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetCompareAveragesWithScenarioQuery } from '@/entities/comparison/types/CompareAveragesWithScenario';
+import type { GetCompareAveragesWithScenarioQuery } from '@/entities/comparison/types/compare-averages-with-scenario';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getCompareAveragesWithScenario } from './compare-averages-with-scenario-api';

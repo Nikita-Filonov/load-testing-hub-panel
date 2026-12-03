@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetCompareMethodWithScenarioQuery } from '@/entities/comparison/types/CompareMethodWithScenario';
+import type { GetCompareMethodWithScenarioQuery } from '@/entities/comparison/types/compare-method-with-scenario';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getCompareMethodWithScenario } from './compare-method-with-scenario-api';

@@ -16,8 +16,11 @@ it('exposes field errors returned by the API', async () => {
   );
   const errors = await httpClient()
     .post('services', { json: { name: '' } })
-    .catch(getValidationErrors);
+    .then(() => {
+      throw new Error('Expected HTTP 422');
+    }, getValidationErrors);
   expect(errors).toEqual([{ loc: ['body', 'name'], msg: 'Required' }]);
+  expect(getValidationError({ location: 'body.name', validationErrors: errors })).toMatchObject({ msg: 'Required' });
   expect(getValidationError({ location: 'body.name', validationErrors: getValidationErrors(new Error()) })).toBeNull();
 });
 

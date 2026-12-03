@@ -5,7 +5,7 @@ import type {
   GetScenariosQuery,
   GetScenariosResponse,
   UpdateScenarioRequest
-} from '@/entities/scenario/types/Scenarios';
+} from '@/entities/scenario/types/scenarios';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
+    "format:check": "prettier --check \"{src,e2e}/**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "test:e2e": "npm run build && playwright test"
   },

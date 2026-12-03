@@ -1,8 +1,8 @@
-import type { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/NumberOfRequestsAnalytics';
-import type { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/PercentilesAnalytics';
-import type { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/RequestsPerSecondAnalytics';
-import type { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/ResponseTimesAnalytics';
-import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/ResultsAnalytics';
+import type { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/number-of-requests-analytics';
+import type { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/percentiles-analytics';
+import type { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/requests-per-second-analytics';
+import type { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/response-times-analytics';
+import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/results-analytics';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

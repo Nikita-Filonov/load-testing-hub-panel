@@ -51,13 +51,13 @@ import { loadTestResultDetailsOptions, loadTestResultsOptions } from '@/entities
 import { methodResultsHistoryOptions } from '@/entities/result/api/method-results-history-query';
 import { methodResultDetailsOptions, methodResultsOptions } from '@/entities/result/api/method-results-query';
 import { ratioResultsOptions } from '@/entities/result/api/ratio-results-query';
-import { ProtocolType } from '@/entities/result/types/MethodResults';
+import { ProtocolType } from '@/entities/result/types/method-results';
 import { scenarioSettingsOptions } from '@/entities/scenario/api/scenario-settings-query';
 import { scenarioDetailsOptions, scenarioOptions, scenariosOptions } from '@/entities/scenario/api/scenarios-query';
 import { serviceDetailsOptions, serviceOptions, servicesOptions } from '@/entities/service/api/services-query';
 import { SettingsManager } from '@/shared/config';
 
-import responses from './fixtures/apiResponses.json';
+import responses from './fixtures/api-responses.json';
 
 const analyticsPeriod = { endDatetime: '2026-09-28', scenarioId: 5, serviceId: 3, startDatetime: '2026-09-01' };
 const runComparison = { compareWithLoadTestResults: [63], loadTestResultId: 64 };

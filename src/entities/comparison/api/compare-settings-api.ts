@@ -1,7 +1,7 @@
 import type {
   GetCompareSettingsResponse,
   UpdateCompareSettingsRequest
-} from '@/entities/comparison/types/CompareSettings';
+} from '@/entities/comparison/types/compare-settings';
 import { httpClient } from '@/shared/api/http';
 
 import { getCompareSettingsResponseSchema } from './compare-settings-schema';

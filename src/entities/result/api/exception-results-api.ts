@@ -2,7 +2,7 @@ import type {
   GetExceptionResultDetailsResponse,
   GetExceptionResultsQuery,
   GetExceptionResultsResponse
-} from '@/entities/result/types/ExceptionResults';
+} from '@/entities/result/types/exception-results';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getExceptionResultDetailsResponseSchema, getExceptionResultsResponseSchema } from './exception-results-schema';

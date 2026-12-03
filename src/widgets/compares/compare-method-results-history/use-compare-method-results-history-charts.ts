@@ -4,7 +4,7 @@ import {
   useCompareMethodResultsHistoryRequestsPerSecondQuery,
   useCompareMethodResultsHistoryResponseTimesQuery
 } from '@/entities/comparison';
-import { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/CompareMethodResultsHistory';
+import { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/compare-method-results-history';
 
 export function useCompareMethodResultsHistoryCharts(query: GetCompareMethodResultsHistoryQuery) {
   const enabled = query.compareWithLoadTestResults.length > 0;

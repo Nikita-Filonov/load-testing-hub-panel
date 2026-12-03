@@ -1,4 +1,4 @@
-import type { ValidationError } from './Models';
+import type { ValidationError } from './models';
 
 function validationErrors(detail: unknown): ValidationError[] {
   if (!Array.isArray(detail)) return [];

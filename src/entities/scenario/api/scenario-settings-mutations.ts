@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { updateScenarioSettings } from '@/entities/scenario/api/scenario-settings-api';
 import { scenarioSettingsOptions } from '@/entities/scenario/api/scenario-settings-query';
-import { UpdateScenarioSettingsRequest } from '@/entities/scenario/types/ScenarioSettings';
+import { UpdateScenarioSettingsRequest } from '@/entities/scenario/types/scenario-settings';
 import { invalidateResources } from '@/shared/api/query';
 
 export function useUpdateScenarioSettings() {

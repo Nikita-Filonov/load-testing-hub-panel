@@ -1,5 +1,5 @@
-import type { GetLoadTestResultsHistoryQuery } from '@/entities/result/types/LoadTestResultsHistory';
-import type { GetResultsHistoryResponse } from '@/entities/result/types/ResultsHistory';
+import type { GetLoadTestResultsHistoryQuery } from '@/entities/result/types/load-test-results-history';
+import type { GetResultsHistoryResponse } from '@/entities/result/types/results-history';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getResultsHistoryResponseSchema } from './results-history-schema';

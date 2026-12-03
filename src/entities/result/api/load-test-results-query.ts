@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetLoadTestResultDetailsQuery, GetLoadTestResultsQuery } from '@/entities/result/types/LoadTestResults';
+import type { GetLoadTestResultDetailsQuery, GetLoadTestResultsQuery } from '@/entities/result/types/load-test-results';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getLoadTestResultDetails, getLoadTestResults } from './load-test-results-api';

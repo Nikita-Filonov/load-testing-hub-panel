@@ -4,11 +4,11 @@ import {
   getRequestsPerSecondAnalyticsResponseSchema,
   getResponseTimesAnalyticsResponseSchema
 } from '@/entities/analytics/api/analytics-schema';
-import type { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/NumberOfRequestsAnalytics';
-import type { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/PercentilesAnalytics';
-import type { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/RequestsPerSecondAnalytics';
-import type { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/ResponseTimesAnalytics';
-import type { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/Analytics';
+import type { GetNumberOfRequestsAnalyticsResponse } from '@/entities/analytics/types/number-of-requests-analytics';
+import type { GetPercentilesAnalyticsResponse } from '@/entities/analytics/types/percentiles-analytics';
+import type { GetRequestsPerSecondAnalyticsResponse } from '@/entities/analytics/types/requests-per-second-analytics';
+import type { GetResponseTimesAnalyticsResponse } from '@/entities/analytics/types/response-times-analytics';
+import type { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/analytics';
 import type {
   GetMethodDetailsQuery,
   GetMethodDetailsResponse,
@@ -16,7 +16,7 @@ import type {
   GetMethodsResponse,
   GetShortMethodsQuery,
   GetShortMethodsResponse
-} from '@/entities/method/types/Methods';
+} from '@/entities/method/types/methods';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

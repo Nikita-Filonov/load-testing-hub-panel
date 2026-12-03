@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-import responses from './apiResponses.json';
+import responses from './api-responses.json';
 import { stubFetch } from './http';
 
 const apiResponses = responses as Record<string, unknown>;

@@ -1,4 +1,4 @@
-import type { GetRatioResultResponse } from '@/entities/result/types/RatioResults';
+import type { GetRatioResultResponse } from '@/entities/result/types/ratio-results';
 import { httpClient } from '@/shared/api/http';
 
 import { getRatioResultResponseSchema } from './ratio-results-schema';

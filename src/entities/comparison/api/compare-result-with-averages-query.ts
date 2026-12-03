@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetCompareResultWithAveragesQuery } from '@/entities/comparison/types/CompareResultWithAverages';
+import type { GetCompareResultWithAveragesQuery } from '@/entities/comparison/types/compare-result-with-averages';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getCompareResultWithAverages } from './compare-result-with-averages-api';

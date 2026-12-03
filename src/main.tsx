@@ -1,21 +1,21 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import { AppErrorBoundary } from '@/app/AppErrorBoundary';
+import { AppErrorBoundary } from '@/app/app-error-boundary';
 import { bootstrap } from '@/app/bootstrap';
-import { AppProviders } from '@/app/providers/AppProviders';
-import { AppRouter } from '@/app/router/AppRouter';
+import { AppProviders } from '@/app/providers/app-providers';
+import { appRoutes } from '@/app/router/app-routes';
 
 async function start() {
   await bootstrap();
+
+  const router = createBrowserRouter(appRoutes);
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <AppErrorBoundary>
         <AppProviders>
-          <BrowserRouter>
-            <AppRouter />
-          </BrowserRouter>
+          <RouterProvider router={router} />
         </AppProviders>
       </AppErrorBoundary>
     </StrictMode>

@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetScenariosQuery } from '@/entities/scenario/types/Scenarios';
+import type { GetScenariosQuery } from '@/entities/scenario/types/scenarios';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getScenario, getScenarioDetails, getScenarios } from './scenarios-api';

@@ -1,7 +1,7 @@
 import type {
   BuildIntegrationURLRequest,
   BuildIntegrationURLResponse
-} from '@/entities/integration/types/IntegrationBuilders';
+} from '@/entities/integration/types/integration-builders';
 import type {
   CreateIntegrationRequest,
   GetIntegrationResponse,
@@ -9,7 +9,7 @@ import type {
   GetIntegrationsResponse,
   GetShortIntegrationsResponse,
   UpdateIntegrationRequest
-} from '@/entities/integration/types/Integrations';
+} from '@/entities/integration/types/integrations';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import {

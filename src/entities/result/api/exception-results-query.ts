@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetExceptionResultsQuery } from '@/entities/result/types/ExceptionResults';
+import type { GetExceptionResultsQuery } from '@/entities/result/types/exception-results';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getExceptionResultDetails, getExceptionResults } from './exception-results-api';

@@ -1,7 +1,7 @@
 import type {
   GetCompareMethodWithScenarioQuery,
   GetCompareMethodWithScenarioResponse
-} from '@/entities/comparison/types/CompareMethodWithScenario';
+} from '@/entities/comparison/types/compare-method-with-scenario';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getCompareMethodWithScenarioResponseSchema } from './compares-schema';

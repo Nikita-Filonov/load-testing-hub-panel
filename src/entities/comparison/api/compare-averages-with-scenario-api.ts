@@ -1,7 +1,7 @@
 import type {
   GetCompareAveragesWithScenarioQuery,
   GetCompareAveragesWithScenarioResponse
-} from '@/entities/comparison/types/CompareAveragesWithScenario';
+} from '@/entities/comparison/types/compare-averages-with-scenario';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getCompareAveragesWithScenarioResponseSchema } from './compares-schema';

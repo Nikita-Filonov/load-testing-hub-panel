@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/ResultsAnalytics';
+import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/results-analytics';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import { getAverageAnalytics } from './average-analytics-api';

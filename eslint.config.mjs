@@ -1,3 +1,5 @@
+import { relative, sep } from 'node:path';
+
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -22,6 +24,30 @@ const layerBoundaries = layers.slice(0, -1).map((layer, index) => ({
   }
 }));
 
+const lowerKebabCasePath = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      invalidPath: 'Use lower-kebab-case for source file and directory names.'
+    }
+  },
+  create(context) {
+    const [root, ...segments] = relative(context.cwd, context.filename).split(sep);
+    const filename = segments.pop();
+    const directoriesValid = segments.every((segment) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment));
+    const filenameValid = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)*\.tsx?$/.test(filename ?? '');
+    if ((root === 'src' || root === 'e2e') && (!directoriesValid || !filenameValid)) {
+      return {
+        Program(node) {
+          context.report({ node, messageId: 'invalidPath' });
+        }
+      };
+    }
+    return {};
+  }
+};
+
 export default tseslint.config(
   { ignores: ['build/**', 'coverage/**', 'public/**', 'test-results/**', 'playwright-report/**'] },
   js.configs.recommended,
@@ -29,6 +55,11 @@ export default tseslint.config(
   reactHooks.configs.flat.recommended,
   prettier,
   ...layerBoundaries,
+  {
+    files: ['{src,e2e}/**/*.{ts,tsx}'],
+    plugins: { 'source-paths': { rules: { 'lower-kebab-case': lowerKebabCasePath } } },
+    rules: { 'source-paths/lower-kebab-case': 'error' }
+  },
   {
     files: ['**/*.{js,mjs,ts,tsx}'],
     languageOptions: {

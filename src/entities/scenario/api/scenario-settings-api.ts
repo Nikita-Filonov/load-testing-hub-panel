@@ -1,7 +1,7 @@
 import type {
   GetScenarioSettingsResponse,
   UpdateScenarioSettingsRequest
-} from '@/entities/scenario/types/ScenarioSettings';
+} from '@/entities/scenario/types/scenario-settings';
 import { httpClient } from '@/shared/api/http';
 
 import { getScenarioSettingsResponseSchema } from './scenario-settings-schema';

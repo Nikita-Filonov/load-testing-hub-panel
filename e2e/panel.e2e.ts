@@ -1,5 +1,5 @@
 import { expect, test as base } from '@playwright/test';
-import responses from '../src/test/fixtures/apiResponses.json' with { type: 'json' };
+import responses from '../src/test/fixtures/api-responses.json' with { type: 'json' };
 
 const test = base.extend({
   page: async ({ page }, runTest) => {
@@ -118,4 +118,19 @@ test('keeps the longer comparison series visible when the runs have different sa
   await expect.poll(sampleCounts).toEqual([1, 2]);
   await left.press('Home');
   await expect.poll(sampleCounts).toEqual([2, 4]);
+});
+
+test('shows the comparison breadcrumb trail and links back to the same run', async ({ page }) => {
+  await page.goto('/services/3/results/64/compare-result-with-results');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('Compare with results');
+  await breadcrumb.getByRole('button', { name: 'Show path' }).click();
+  await expect(breadcrumb.getByRole('link', { name: 'Services', exact: true })).toHaveAttribute('href', '/services');
+  await expect(breadcrumb.getByRole('link', { name: 'Results', exact: true })).toHaveAttribute(
+    'href',
+    '/services/3/results'
+  );
+  await breadcrumb.getByRole('link', { name: 'Result details', exact: true }).click();
+  await expect(page).toHaveURL(/\/services\/3\/results\/64$/);
+  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('Result details');
 });

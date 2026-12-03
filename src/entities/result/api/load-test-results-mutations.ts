@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { deleteLoadTestResult, updateLoadTestResult } from '@/entities/result/api/load-test-results-api';
-import { UpdateLoadTestResultQuery, UpdateLoadTestResultRequest } from '@/entities/result/types/LoadTestResults';
+import { UpdateLoadTestResultQuery, UpdateLoadTestResultRequest } from '@/entities/result/types/load-test-results';
 import { invalidateResources } from '@/shared/api/query';
 
 export function useUpdateLoadTestResult() {

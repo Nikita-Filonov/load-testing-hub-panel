@@ -6,8 +6,8 @@ import {
   deleteService as deleteServiceRequest,
   updateService as updateServiceRequest
 } from '@/entities/service/api/services-api';
-import { deleteService, updateService } from '@/entities/service/model/Slice';
-import { CreateServiceRequest, UpdateServiceRequest } from '@/entities/service/types/Services';
+import { deleteService, updateService } from '@/entities/service/model/slice';
+import { CreateServiceRequest, UpdateServiceRequest } from '@/entities/service/types/services';
 import { invalidateResources } from '@/shared/api/query';
 
 export function useCreateService() {

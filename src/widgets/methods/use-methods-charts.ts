@@ -4,7 +4,7 @@ import {
   useMethodDetailsRequestsPerSecondAnalyticsQuery,
   useMethodDetailsResponseTimesAnalyticsQuery
 } from '@/entities/method';
-import { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/Analytics';
+import { GetMethodDetailsAnalyticsQuery } from '@/entities/method/types/analytics';
 
 export function useMethodsCharts(query: GetMethodDetailsAnalyticsQuery) {
   return {

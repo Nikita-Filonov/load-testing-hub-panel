@@ -1,7 +1,7 @@
 import type {
   GetCompareResultWithAveragesQuery,
   GetCompareResultWithAveragesResponse
-} from '@/entities/comparison/types/CompareResultWithAverages';
+} from '@/entities/comparison/types/compare-result-with-averages';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getCompareResultWithAveragesResponseSchema } from './compares-schema';

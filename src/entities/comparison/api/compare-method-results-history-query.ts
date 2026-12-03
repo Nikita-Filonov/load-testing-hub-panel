@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/CompareMethodResultsHistory';
+import type { GetCompareMethodResultsHistoryQuery } from '@/entities/comparison/types/compare-method-results-history';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import {

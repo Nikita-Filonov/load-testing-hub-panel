@@ -134,9 +134,11 @@ npm run dev
 
 Vite builds the React application from `src/main.tsx`. Routes and root providers live in `src/app`. Pages assemble widgets, features implement user interactions, and entities own the API contracts, query definitions and domain models. Shared components, HTTP transport and runtime configuration live in `src/shared`.
 
+Declare breadcrumb labels in the React Router route configuration. The navigation layout reads the matched routes and passes the resulting links to the shared breadcrumb component. Use `buildRoute` for parameterized links. Name source files and directories in lower-kebab-case, and keep test suffixes such as `.test.tsx` and `.e2e.ts`.
+
 TanStack Query keys include the API base URL, resource path and request parameters. Mutations invalidate the affected resources. Redux holds the selected service and scenario and the persisted appearance, chart, table and comparison preferences.
 
-Run `npm run lint`, `npm run typecheck` and `npm run test:coverage` for local checks. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`. The browser suite serves the production build with Express and exercises deep links and edits against API fixtures.
+Run `npm run format:check`, `npm run lint`, `npm run typecheck` and `npm run test:coverage` for local checks. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`. The browser suite serves the production build with Express and exercises deep links and edits against API fixtures.
 
 ## Services
 

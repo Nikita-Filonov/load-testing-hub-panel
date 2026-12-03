@@ -3,7 +3,7 @@ import {
   useMethodsRequestsPerSecondAnalyticsQuery,
   useMethodsResponseTimesAnalyticsQuery
 } from '@/entities/analytics';
-import { GetMethodsAnalyticsQuery } from '@/entities/analytics/types/MethodsAnalytics';
+import { GetMethodsAnalyticsQuery } from '@/entities/analytics/types/methods-analytics';
 
 export function useMethodsAnalyticsCharts(query: GetMethodsAnalyticsQuery) {
   return {

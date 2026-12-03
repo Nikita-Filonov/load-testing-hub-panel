@@ -3,7 +3,7 @@ import type {
   GetMethodResultDetailsResponse,
   GetMethodResultsQuery,
   GetMethodResultsResponse
-} from '@/entities/result/types/MethodResults';
+} from '@/entities/result/types/method-results';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getMethodResultDetailsResponseSchema, getMethodResultsResponseSchema } from './method-results-schema';

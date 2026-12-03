@@ -1,5 +1,5 @@
-import type { GetAverageAnalyticsResponse } from '@/entities/analytics/types/AverageAnalytics';
-import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/ResultsAnalytics';
+import type { GetAverageAnalyticsResponse } from '@/entities/analytics/types/average-analytics';
+import type { GetResultsAnalyticsQuery } from '@/entities/analytics/types/results-analytics';
 import { getQueryString, httpClient } from '@/shared/api/http';
 
 import { getAverageAnalyticsResponseSchema } from './analytics-schema';

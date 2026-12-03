@@ -1,6 +1,6 @@
 import * as z from 'zod/mini';
 
-import type { RatioResult } from '../types/RatioResults';
+import type { RatioResult } from '../types/ratio-results';
 
 const ratio: z.ZodMiniType<RatioResult> = z.lazy(() =>
   z.object({ id: z.string(), name: z.string(), ratio: z.number(), tasks: z.array(ratio) })

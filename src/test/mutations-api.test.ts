@@ -2,24 +2,24 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getCompareResultWithResults } from '@/entities/comparison/api/compare-result-with-results-api';
 import { updateCompareSettings } from '@/entities/comparison/api/compare-settings-api';
-import { getDefaultCompareSettingsWeights } from '@/entities/comparison/lib/Utils';
+import { getDefaultCompareSettingsWeights } from '@/entities/comparison/lib/utils';
 import {
   createIntegration,
   deleteIntegration,
   getIntegrations,
   updateIntegration
 } from '@/entities/integration/api/integrations-api';
-import { getDefaultCreateIntegrationRequest } from '@/entities/integration/lib/Utils';
+import { getDefaultCreateIntegrationRequest } from '@/entities/integration/lib/utils';
 import { getLoadTestResults, updateLoadTestResult } from '@/entities/result/api/load-test-results-api';
 import { createScenario, getScenarios } from '@/entities/scenario/api/scenarios-api';
-import { getDefaultCreateScenarioRequest } from '@/entities/scenario/lib/Utils';
+import { getDefaultCreateScenarioRequest } from '@/entities/scenario/lib/utils';
 import { createService, deleteService, updateService } from '@/entities/service/api/services-api';
-import { getDefaultCreateServiceRequest } from '@/entities/service/lib/Utils';
+import { getDefaultCreateServiceRequest } from '@/entities/service/lib/utils';
 import { SettingsManager } from '@/shared/config';
 import { mockSuccessfulFetch, readFetchCall } from '@/test/fixtures/http';
 
 import { mockDemoApi } from './fixtures/api';
-import responses from './fixtures/apiResponses.json';
+import responses from './fixtures/api-responses.json';
 
 beforeEach(() =>
   SettingsManager.configure({

@@ -6,8 +6,8 @@ import {
   deleteIntegration,
   updateIntegration
 } from '@/entities/integration/api/integrations-api';
-import { BuildIntegrationURLRequest } from '@/entities/integration/types/IntegrationBuilders';
-import { CreateIntegrationRequest, UpdateIntegrationRequest } from '@/entities/integration/types/Integrations';
+import { BuildIntegrationURLRequest } from '@/entities/integration/types/integration-builders';
+import { CreateIntegrationRequest, UpdateIntegrationRequest } from '@/entities/integration/types/integrations';
 import { invalidateResources } from '@/shared/api/query';
 
 export function useCreateIntegration() {

@@ -1,6 +1,7 @@
 import { runtimeConfig, type Config } from './schema';
 
-const storageKey = 'load-testing-hub.runtime-config.v1';
+const STORAGE_KEY = 'load-testing-hub.runtime-config.v1';
+const CONFIG_TIMEOUT_MS = 10_000;
 
 export function buildTimeConfig(): Config {
   return {
@@ -15,14 +16,14 @@ export function buildTimeConfig(): Config {
 }
 
 export async function fetchRuntimeConfig(): Promise<Partial<Config>> {
-  const response = await fetch('/config', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+  const response = await fetch('/config', { cache: 'no-store', signal: AbortSignal.timeout(CONFIG_TIMEOUT_MS) });
   if (!response.ok) throw new Error('Runtime configuration is unavailable');
   return runtimeConfig.parse(await response.json());
 }
 
 export function readCachedConfig(): Partial<Config> {
   try {
-    const cached = localStorage.getItem(storageKey);
+    const cached = localStorage.getItem(STORAGE_KEY);
     return cached ? runtimeConfig.parse(JSON.parse(cached)) : {};
   } catch {
     return {};
@@ -31,7 +32,7 @@ export function readCachedConfig(): Partial<Config> {
 
 export function cacheConfig(config: Partial<Config>): void {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(config));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
   } catch {
     // Browsers can disable storage independently of network access.
   }

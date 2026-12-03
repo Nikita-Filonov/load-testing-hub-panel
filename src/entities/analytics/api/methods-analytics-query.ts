@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 
-import type { GetMethodsAnalyticsQuery } from '@/entities/analytics/types/MethodsAnalytics';
+import type { GetMethodsAnalyticsQuery } from '@/entities/analytics/types/methods-analytics';
 import { resourceKey, type QueryControls } from '@/shared/api/query';
 
 import {

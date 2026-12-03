@@ -2,7 +2,7 @@ import * as z from 'zod/mini';
 
 import { getRatioResultResponseSchema } from '@/entities/result/api/ratio-results-schema';
 
-import { ScenarioTag } from '../types/Scenarios';
+import { ScenarioTag } from '../types/scenarios';
 
 export const scenario = z.object({
   id: z.number(),

@@ -4,7 +4,7 @@ import type {
   GetServiceResponse,
   GetServicesResponse,
   UpdateServiceRequest
-} from '@/entities/service/types/Services';
+} from '@/entities/service/types/services';
 import { httpClient } from '@/shared/api/http';
 
 import {

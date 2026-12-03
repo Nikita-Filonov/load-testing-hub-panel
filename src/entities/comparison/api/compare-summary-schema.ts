@@ -1,6 +1,6 @@
 import * as z from 'zod/mini';
 
-import { MetricName } from '@/entities/metric/types/Base';
+import { MetricName } from '@/entities/metric/types/base';
 
 export const compareSummary = z.object({
   compare: z.number(),

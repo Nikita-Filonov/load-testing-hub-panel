@@ -6,8 +6,8 @@ import {
   deleteScenario as deleteScenarioRequest,
   updateScenario as updateScenarioRequest
 } from '@/entities/scenario/api/scenarios-api';
-import { deleteScenario, updateScenario } from '@/entities/scenario/model/Slice';
-import { CreateScenarioRequest, UpdateScenarioRequest } from '@/entities/scenario/types/Scenarios';
+import { deleteScenario, updateScenario } from '@/entities/scenario/model/slice';
+import { CreateScenarioRequest, UpdateScenarioRequest } from '@/entities/scenario/types/scenarios';
 import { invalidateResources } from '@/shared/api/query';
 
 export function useCreateScenario() {
