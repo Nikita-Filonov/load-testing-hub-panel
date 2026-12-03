@@ -19,9 +19,34 @@ export class ResultsPage {
     await this.page.goto(`/services/${serviceId}/results/${resultId}`);
   }
 
-  async filterByVersion(version: string) {
+  get loadError() {
+    return this.page.getByRole('alert');
+  }
+
+  get emptyState() {
+    return this.page.getByText('There is no results', { exact: true });
+  }
+
+  async retry() {
+    await this.loadError.getByRole('button', { name: 'Retry', exact: true }).click();
+  }
+
+  async goToPage(number: number) {
+    await this.page.getByRole('button', { name: `Go to page ${number}`, exact: true }).click();
+  }
+
+  private async openFilters() {
     await this.page.getByRole('button', { name: 'Filter results', exact: true }).click();
-    const dialog = this.page.getByRole('dialog', { name: 'Load tests results filters' });
+    return this.page.getByRole('dialog', { name: 'Load tests results filters' });
+  }
+
+  async resetFilters() {
+    const dialog = await this.openFilters();
+    await dialog.getByRole('button', { name: 'Reset filters', exact: true }).click();
+  }
+
+  async filterByVersion(version: string) {
+    const dialog = await this.openFilters();
     await dialog.getByRole('textbox', { name: 'Version' }).fill(version);
     await dialog.getByRole('button', { name: 'Confirm' }).click();
   }

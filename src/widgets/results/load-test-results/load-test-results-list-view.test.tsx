@@ -107,7 +107,9 @@ it('fetches results for the selected scenario and requests the next page', async
   fireEvent.click(within(filters).getByRole('button', { name: 'Confirm' }));
 
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
-  expect(new URL(fetchMock.mock.calls[2][0] as string).searchParams.get('triggerCIProjectVersion')).toBe(
-    'release-2026'
-  );
+  const filteredUrl = new URL(fetchMock.mock.calls[2][0] as string);
+  expect(Object.fromEntries(filteredUrl.searchParams)).toMatchObject({
+    offset: '0',
+    triggerCIProjectVersion: 'release-2026'
+  });
 });

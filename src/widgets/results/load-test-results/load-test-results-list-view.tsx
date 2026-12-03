@@ -1,17 +1,16 @@
-import { Box } from '@mui/material';
+import { Box, List } from '@mui/material';
 import { useState } from 'react';
 
 import { useLoadTestResultsQuery } from '@/entities/result';
 import { getDefaultLoadTestResultsFilters } from '@/entities/result/lib/utils';
 import { INITIAL_LOAD_TEST_RESULTS } from '@/entities/result/model/load-test-results/initial-state';
-import type { LoadTestResultsFilters } from '@/entities/result/types/load-test-results';
-import { LoadTestResult } from '@/entities/result/types/load-test-results';
+import type { LoadTestResult, LoadTestResultsFilters } from '@/entities/result/types/load-test-results';
 import { useSelectedScenario } from '@/entities/scenario/model/use-selected-scenario';
 import { useSelectedService } from '@/entities/service/model/use-selected-service';
 import SetLoadTestResultCommentModal from '@/features/result/ui/modals/load-tests-results/set-load-test-result-comment-modal';
 import { BasePagination } from '@/shared/ui/pagination/base-pagination';
 import { EmptyView } from '@/shared/ui/views/empty-view';
-import { ListView } from '@/shared/ui/views/list-view';
+import { QueryContent } from '@/shared/ui/views/query-content';
 import { ScenarioDetailsModal } from '@/widgets/scenarios/ui/modals/scenario-details-modal';
 
 import { LoadTestResultsToolbarView } from './load-test-results-toolbar-view';
@@ -40,8 +39,12 @@ const LoadTestResultsListView = () => {
     },
     { enabled: Boolean(service.id) }
   );
-  const loadTestResults = loadTestResultsQuery.data?.items ?? INITIAL_LOAD_TEST_RESULTS.loadTestResults;
-  const loadTestResultsTotal = loadTestResultsQuery.data?.total ?? INITIAL_LOAD_TEST_RESULTS.loadTestResultsTotal;
+
+  const onChangeFilters = (next: LoadTestResultsFilters) => {
+    setFilters(next);
+    setPage(1);
+    setOffset(0);
+  };
 
   const onSetComment = (result: LoadTestResult) => {
     setResult(result);
@@ -55,33 +58,30 @@ const LoadTestResultsListView = () => {
 
   return (
     <Box>
-      <LoadTestResultsToolbarView filters={filters} setFilters={setFilters} />
-      {loadTestResults.length === 0 && !loadTestResultsQuery.isFetching && (
-        <EmptyView
-          containerSx={{ mt: 6 }}
-          title={'There is no results'}
-          description={'Results from the load test pipeline will be displayed here'}
-        />
-      )}
-      <ListView loading={loadTestResultsQuery.isFetching}>
-        {loadTestResults.map((result) => (
-          <LoadTestResultView
-            key={result.id}
-            result={result}
-            onSetComment={onSetComment}
-            onScenarioDetails={onScenarioDetails}
-          />
-        ))}
-        {loadTestResults.length > 0 && (
-          <BasePagination
-            page={page}
-            total={loadTestResultsTotal}
-            limit={limit}
-            setPage={setPage}
-            setOffset={setOffset}
-          />
-        )}
-      </ListView>
+      <LoadTestResultsToolbarView filters={filters} setFilters={onChangeFilters} />
+      <QueryContent query={loadTestResultsQuery} label="test results">
+        {({ items, total }) =>
+          items.length ? (
+            <List sx={{ mt: 3 }}>
+              {items.map((result) => (
+                <LoadTestResultView
+                  key={result.id}
+                  result={result}
+                  onSetComment={onSetComment}
+                  onScenarioDetails={onScenarioDetails}
+                />
+              ))}
+              <BasePagination page={page} total={total} limit={limit} setPage={setPage} setOffset={setOffset} />
+            </List>
+          ) : (
+            <EmptyView
+              containerSx={{ mt: 6 }}
+              title="There is no results"
+              description="Results from the load test pipeline will be displayed here"
+            />
+          )
+        }
+      </QueryContent>
 
       <ScenarioDetailsModal
         modal={scenarioDetailsModal}
