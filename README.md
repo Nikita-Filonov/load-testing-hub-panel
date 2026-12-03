@@ -138,7 +138,7 @@ Declare breadcrumb labels in the React Router route configuration. The navigatio
 
 TanStack Query keys include the API base URL, resource path and request parameters. Mutations invalidate the affected resources. Redux holds the selected service and scenario and the persisted appearance, chart, table and comparison preferences.
 
-Run `npm run format:check`, `npm run lint`, `npm run typecheck` and `npm run test:coverage` for local checks. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`. The browser suite serves the production build with Express and exercises deep links and edits against API fixtures.
+Run `npm run format:check`, `npm run lint`, `npm run typecheck` and `npm run test:coverage` for local checks. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:e2e` for the full suite or `npm run test:e2e:smoke` for the smoke checks that run in CI. Playwright serves the production build with Express. Domain suites live in `tests/suites`, page objects in `tests/pages`, and test data and isolated API handlers in `tests/fixtures` and `tests/mocks`.
 
 ## Services
 

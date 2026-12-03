@@ -21,6 +21,7 @@ export const LoadTestResultsToolbarView: FC<LoadTestResultsToolbarViewProps> = (
         title={'Load tests results'}
         actions={[
           {
+            label: 'Filter results',
             icon: <FilterAltOutlinedIcon />,
             onClick: onLoadTestResultsFilters,
             badgeContent: countNotNullValues(filters)

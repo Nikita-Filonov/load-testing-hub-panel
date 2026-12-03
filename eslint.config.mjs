@@ -37,7 +37,7 @@ const lowerKebabCasePath = {
     const filename = segments.pop();
     const directoriesValid = segments.every((segment) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment));
     const filenameValid = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)*\.tsx?$/.test(filename ?? '');
-    if ((root === 'src' || root === 'e2e') && (!directoriesValid || !filenameValid)) {
+    if ((root === 'src' || root === 'tests') && (!directoriesValid || !filenameValid)) {
       return {
         Program(node) {
           context.report({ node, messageId: 'invalidPath' });
@@ -56,7 +56,7 @@ export default tseslint.config(
   prettier,
   ...layerBoundaries,
   {
-    files: ['{src,e2e}/**/*.{ts,tsx}'],
+    files: ['{src,tests}/**/*.{ts,tsx}'],
     plugins: { 'source-paths': { rules: { 'lower-kebab-case': lowerKebabCasePath } } },
     rules: { 'source-paths/lower-kebab-case': 'error' }
   },

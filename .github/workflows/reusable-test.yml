@@ -36,3 +36,12 @@ jobs:
           files: ./coverage/lcov.info
           disable_search: true
           fail_ci_if_error: true
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e:smoke
+        id: browser-smoke
+      - uses: actions/upload-artifact@v7
+        if: failure() && steps.browser-smoke.outcome == 'failure'
+        with:
+          name: playwright-smoke-results
+          path: test-results/
+          if-no-files-found: ignore

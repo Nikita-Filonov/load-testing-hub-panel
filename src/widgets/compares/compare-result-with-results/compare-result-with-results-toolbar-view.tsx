@@ -20,6 +20,7 @@ export const CompareResultWithResultsToolbarView: FC<CompareResultWithResultsToo
         title={'Comparison with results'}
         actions={[
           {
+            label: 'Select results to compare',
             icon: <FormatListBulletedIcon />,
             onClick: onSelectLoadTestResults,
             badgeContent: compareWithLoadTestResults.length

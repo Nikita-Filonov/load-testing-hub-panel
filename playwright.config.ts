@@ -3,8 +3,10 @@ import { defineConfig } from '@playwright/test';
 const baseURL = 'http://127.0.0.1:13101';
 
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './tests/suites',
   testMatch: '**/*.e2e.ts',
+  fullyParallel: true,
+  forbidOnly: Boolean(process.env.CI),
   workers: 2,
   use: { baseURL, browserName: 'chromium', trace: 'retain-on-failure' },
   webServer: {
