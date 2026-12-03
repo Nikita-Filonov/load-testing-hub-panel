@@ -65,10 +65,12 @@ it('loads all method history metrics for two runs and renders the selected chart
     ).toHaveLength(2);
   });
   expect(screen.getByText('Comparison charts for GET /cart method')).toBeInTheDocument();
-  const requests = vi.mocked(fetch).mock.calls.map(([url]) => new URL(requestUrl(url)).pathname);
-  expect(requests.filter((path) => path.startsWith('/api/v1/compares/compare-method-results-history-'))).toHaveLength(
-    4
-  );
+  const requests = vi
+    .mocked(fetch)
+    .mock.calls.map(([url]) => new URL(requestUrl(url)))
+    .filter((url) => url.pathname.startsWith('/api/v1/compares/compare-method-results-history-'));
+  expect(requests).toHaveLength(4);
+  expect(requests.every((url) => url.searchParams.get('protocol') === ProtocolType.HTTP)).toBe(true);
   expect(screen.getByText('Average response time (ms)')).toBeInTheDocument();
   expect(screen.getByText('Min response time (ms)')).toBeInTheDocument();
   expect(screen.getByText('Number of failures')).toBeInTheDocument();

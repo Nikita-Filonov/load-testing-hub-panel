@@ -15,7 +15,12 @@ type Props = {
 export const CompareMethodResultsHistoryChartsView: FC<Props> = (props) => {
   const { method, protocol, loadTestResultId, compareWithLoadTestResults } = props;
 
-  const charts = useCompareMethodResultsHistoryCharts({ method, loadTestResultId, compareWithLoadTestResults });
+  const charts = useCompareMethodResultsHistoryCharts({
+    method,
+    protocol,
+    loadTestResultId,
+    compareWithLoadTestResults
+  });
 
   if (compareWithLoadTestResults.length === 0) {
     return null;

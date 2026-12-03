@@ -73,6 +73,7 @@ const methodScenarioPeriod = {
 const resultPeriod = { endDatetime: '2026-09-28', loadTestResultId: 64, scenarioId: 5, startDatetime: '2026-09-01' };
 const serviceScope = { scenarioId: 5, serviceId: 3 };
 const methodPeriod = {
+  protocol: ProtocolType.GRPC,
   endDatetime: '2026-09-28',
   method: 'GET /cart',
   scenarioId: 5,
@@ -184,6 +185,7 @@ it.each(cases)('loads and caches %s through its entity API', async (path, option
   expect(client.getQueryData(query.queryKey)).toEqual(value);
   const url = new URL((fetchMock.mock.calls[0][0] as Request).url);
   expect(url.href.split('?')[0]).toBe(new URL(SettingsManager.apiUrl + path, window.location.origin).href);
+  if (path.startsWith('/methods/details-')) expect(url.searchParams.get('protocol')).toBe(ProtocolType.GRPC);
   if (url.searchParams.has('serviceId')) expect(url.searchParams.get('serviceId')).toBe('3');
   expect(payload).toMatchObject(value as object);
   client.clear();

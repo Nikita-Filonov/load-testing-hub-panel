@@ -24,6 +24,7 @@ const MethodChartsView: FC<MethodChartsViewProps> = ({ method, filters, protocol
 
   const charts = useMethodsCharts({
     method,
+    protocol,
     ...filters,
     serviceId: service.id,
     scenarioId: scenario.id
