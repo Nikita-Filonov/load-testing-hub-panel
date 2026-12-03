@@ -23,4 +23,4 @@ app.get('/*splat', (_, response) => {
   response.sendFile(path.join(buildDirectory, 'index.html'));
 });
 
-app.listen(13100, '0.0.0.0');
+app.listen(Number(process.env.PORT ?? 13100), process.env.HOST ?? '0.0.0.0');

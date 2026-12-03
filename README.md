@@ -130,6 +130,14 @@ npm ci
 npm run dev
 ```
 
+### Frontend architecture
+
+Vite builds the React application from `src/main.tsx`. Routes and root providers live in `src/app`. Pages assemble widgets, features implement user interactions, and entities own the API contracts, query definitions and domain models. Shared components, HTTP transport and runtime configuration live in `src/shared`.
+
+TanStack Query keys include the API base URL, resource path and request parameters. Mutations invalidate the affected resources. Redux holds the selected service and scenario and the persisted appearance, chart, table and comparison preferences.
+
+Run `npm run lint`, `npm run typecheck` and `npm run test:coverage` for local checks. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:e2e`. The browser suite serves the production build with Express and exercises deep links and edits against API fixtures.
+
 ## Services
 
 ### Services list
